@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Élec'Cahier Pro — Le Carnet Ultime & Atelier du CAP Électricien</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F5EE',
+            paperCard: '#FFFFFF',
+            ink: '#0F172A',
+            copper: '#D97706',
+            safety: '#EAB308',
+            phase: '#DC2626',
+            neutral: '#2563EB',
+            earth: '#16A34A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F5EE;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to right, rgba(217, 119, 6, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 119, 6, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+      color: #0F172A;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .workbook-card {
+      background: #FFFFFF;
+      border: 2px solid #0F172A;
+      box-shadow: 4px 4px 0px #0F172A;
+      border-radius: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .workbook-card-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #0F172A;
+    }
+
+    .earth-ribbon {
+      background: repeating-linear-gradient(
+        45deg,
+        #16A34A,
+        #16A34A 10px,
+        #EAB308 10px,
+        #EAB308 20px
+      );
+    }
+
+    .stamp-conforme {
+      border: 3px solid #16A34A;
+      color: #15803D;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      display: inline-block;
+      background: rgba(22, 163, 74, 0.08);
+      animation: stampImpact 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .stamp-nonconforme {
+      border: 3px solid #DC2626;
+      color: #B91C1C;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      transform: rotate(2.5deg);
+      display: inline-block;
+      background: rgba(220, 38, 38, 0.08);
+      animation: stampImpact 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes stampImpact {
+      0% { transform: scale(1.7) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+    }
+
+    .cw-cell {
+      width: 34px;
+      height: 34px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 15px;
+      border: 1.5px solid #0F172A;
+      background: #FFFFFF;
+      border-radius: 4px;
+    }
+    @media (max-width: 640px) {
+      .cw-cell { width: 27px; height: 27px; font-size: 13px; }
+    }
+    .cw-cell:focus {
+      outline: none;
+      background-color: #FEF3C7;
+      border-color: #D97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.4);
+    }
+    .cw-cell.ok { background-color: #DCFCE7; color: #15803D; border-color: #16A34A; }
+    .cw-cell.ko { background-color: #FEE2E2; color: #B91C1C; border-color: #DC2626; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-ink">
+
+  <!-- TOP INDUSTRIAL HEADER -->
+  <header class="sticky top-0 z-40 bg-ink text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-safety to-copper text-ink flex items-center justify-center font-extrabold text-xl border-2 border-white shadow">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">Élec'Cahier Pro</h1>
+            <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              CAP Électricien • NF C 15-100
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">Le Carnet Technique, Culture Pro & Banc d'Atelier (18 Mois)</p>
+        </div>
+      </div>
+
+      <!-- Apprentice HUD -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="bg-slate-800/95 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-3">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="hud-rank" class="text-xs font-bold text-safety">Apprenti 1ère Année</span>
+              <span id="hud-lvl" class="text-[11px] font-mono bg-slate-700 px-1.5 rounded text-slate-200">Niv. 1</span>
+            </div>
+            <div class="w-28 sm:w-36 h-2 bg-slate-700 rounded-full overflow-hidden mt-1">
+              <div id="hud-bar" class="h-full bg-gradient-to-r from-safety to-copper transition-all duration-500" style="width: 5%"></div>
+            </div>
+          </div>
+          <div class="text-right font-mono text-xs">
+            <div id="hud-xp" class="font-bold text-white">0 XP</div>
+            <div id="hud-pct" class="text-[10px] text-emerald-400">0% CAP</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/95 border border-slate-700 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5" title="Série de bonnes réponses">
+          <span>🔥</span>
+          <span id="hud-streak" class="font-mono font-bold text-sm text-amber-300">0</span>
+        </div>
+
+        <button onclick="toggleSound()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 transition" title="Activer/Couper les bruitages d'atelier">
+          <span id="sound-icon" class="text-base">🔊</span>
+        </button>
+      </div>
+    </div>
+    <!-- Tri-color conductor strip -->
+    <div class="h-1.5 w-full flex">
+      <div class="w-1/3 bg-phase"></div>
+      <div class="w-1/3 bg-neutral"></div>
+      <div class="w-1/3 earth-ribbon"></div>
+    </div>
+  </header>
+
+  <!-- MAIN 5-TAB NAVIGATION -->
+  <nav class="bg-white/95 backdrop-blur border-b-2 border-ink sticky top-[66px] z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-2">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 transition flex items-center gap-2">
+        <span>⚡</span> Tableau de Bord & Culture du Jour
+      </button>
+      <button onclick="switchTab('carnet')" id="nav-carnet" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 transition flex items-center gap-2">
+        <span>📖</span> Mon Carnet (10 Chapitres & 12 Jeux)
+      </button>
+      <button onclick="switchTab('atelier')" id="nav-atelier" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 transition flex items-center gap-2">
+        <span>🛠️</span> Atelier Pratique
+      </button>
+      <button onclick="switchTab('erreurs')" id="nav-erreurs" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 transition flex items-center gap-2">
+        <span>🚨</span> Carnet d'Erreurs
+        <span id="nav-err-badge" class="bg-phase text-white text-[11px] font-mono px-1.5 rounded-full">0</span>
+      </button>
+      <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 transition flex items-center gap-2">
+        <span>📅</span> Plan 18 Mois & Examen
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6"></main>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MODAL (NO NATIVE ALERT/CONFIRM) -->
+  <div id="app-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="workbook-card max-w-md w-full p-6 bg-white">
+      <h3 id="modal-title" class="text-lg font-extrabold text-ink mb-2">Confirmation</h3>
+      <p id="modal-text" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeAppModal()" class="px-4 py-2 rounded-xl border-2 border-slate-300 font-bold text-sm hover:bg-slate-100">Annuler</button>
+        <button id="modal-ok-btn" class="px-4 py-2 rounded-xl bg-phase text-white border-2 border-ink font-bold text-sm hover:bg-red-700">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-slate-300 border-t-4 border-safety mt-12 py-6 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <strong class="text-white">Élec'Cahier Pro</strong> — Programme officiel CAP Électricien (EP1 coef 7, EP2 coef 4, EP3 coef 2, PSE coef 1, Maths-Sciences coef 2, Français/HG-EMC coef 3).
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportBackup()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600 font-bold transition">
+          💾 Exporter JSON
+        </button>
+        <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 font-bold cursor-pointer transition">
+          📂 Importer JSON
+          <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+        </label>
+        <button onclick="confirmResetAll()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-red-950 text-red-300 border border-slate-700 transition">
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* ============================================================================
+   1. WEB AUDIO API — WORKSHOP SOUND EFFECTS
+============================================================================ */
+const AudioEngine = {
+  ctx: null,
+  enabled: true,
+  boot() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  tone(freq, type = 'sine', dur = 0.14, vol = 0.1) {
+    if (!this.enabled) return;
+    try {
+      this.boot();
+      if (!this.ctx) return;
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      g.gain.setValueAtTime(vol, this.ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+      o.connect(g);
+      g.connect(this.ctx.destination);
+      o.start();
+      o.stop(this.ctx.currentTime + dur);
+    } catch (e) {}
+  },
+  beepContinuity() { this.tone(2050, 'square', 0.24, 0.08); },
+  breakerTrip() {
+    this.tone(135, 'sawtooth', 0.18, 0.22);
+    setTimeout(() => this.tone(85, 'square', 0.14, 0.18), 55);
+  },
+  success() {
+    this.tone(523.25, 'triangle', 0.11, 0.14);
+    setTimeout(() => this.tone(659.25, 'triangle', 0.11, 0.14), 85);
+    setTimeout(() => this.tone(783.99, 'triangle', 0.22, 0.16), 170);
+  },
+  error() {
+    this.tone(210, 'sawtooth', 0.15, 0.14);
+    setTimeout(() => this.tone(165, 'sawtooth', 0.24, 0.14), 120);
+  },
+  click() { this.tone(920, 'sine', 0.035, 0.05); }
+};
+
+function toggleSound() {
+  AudioEngine.enabled = !AudioEngine.enabled;
+  state.sound = AudioEngine.enabled;
+  saveState();
+  document.getElementById('sound-icon').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+  if (AudioEngine.enabled) AudioEngine.beepContinuity();
+}
+
+/* ============================================================================
+   2. 32 DAILY CULTURE & WORKSHOP CAPSULES (HISTOIRE, NORMES, TERRAIN, CHIFFRES)
+============================================================================ */
+const CULTURE_CARDS = [
+  {
+    id: 'cult_01',
+    theme: 'Norme & Couleurs',
+    badge: 'Pourquoi du métier',
+    title: 'Pourquoi le fil de terre est-il Vert et Jaune depuis 1959 ?',
+    fact: 'Avant 1959, chaque pays utilisait sa propre couleur pour la terre (rouge en Allemagne, noir ou gris ailleurs), causant de graves accidents lors d\'importations de machines. La commission électrotechnique internationale (CEI) a imposé le bicolore Vert/Jaune car c\'est la seule combinaison impossible à confondre, même pour les personnes atteintes de daltonisme !',
+    proTip: 'Interdiction absolue d\'utiliser un fil Vert/Jaune comme conducteur actif (navette ou retour lampe), même scotché en rouge.',
+    flashQ: 'Quelle est la seule fonction autorisée du conducteur bicolore Vert/Jaune ?',
+    flashOptions: ['Conducteur de protection (PE / Terre)', 'Navette de va-et-vient', 'Retour de lampe'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_02',
+    theme: 'Histoire & Pionniers',
+    badge: '1880 — Guerre des Courants',
+    title: 'Edison (Courant Continu) vs Tesla (Courant Alternatif) : qui a gagné ?',
+    fact: 'À la fin du XIXe siècle, Thomas Edison défendait le courant continu (DC) à basse tension, qui nécessitait une centrale tous les 2 kilomètres à cause des pertes en ligne (P = R·I²). Nikola Tesla et George Westinghouse ont imposé le courant alternatif (AC) : grâce aux transformateurs, on élève la tension à 400 000 V pour transporter l\'énergie sur des centaines de kilomètres avec très peu d\'intensité et donc très peu de pertes.',
+    proTip: 'Aujourd\'hui, le transport RTE se fait à 400 kV (HTB) et la distribution Enedis abaisse la tension à 20 kV (HTA) puis 230/400 V (BT).',
+    flashQ: 'Quel appareil indispensable permet d\'élever ou d\'abaisser une tension alternative ?',
+    flashOptions: ['Le transformateur', 'Le redresseur', 'Le condensateur'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_03',
+    theme: 'Réflexes de Terrain',
+    badge: 'Sécurité & Effet Joule',
+    title: 'Pourquoi faut-il TOUJOURS dérouler un touret de câble en charge ?',
+    fact: 'Lorsqu\'un câble est traversé par un courant, il chauffe par effet Joule (P = R × I²). Enroulé sur un touret ou un enrouleur de chantier, les spires sont serrées les unes contre les autres : la chaleur ne peut pas s\'évacuer, la température grimpe rapidement et fait fondre l\'isolant PVC, provoquant un court-circuit et un incendie.',
+    proTip: 'Un enrouleur de 2 500 W supporte sa puissance maximale UNIQUEMENT déroulé à 100 % (enroulé, il est souvent limité à 1 000 W).',
+    flashQ: 'Quel phénomène physique provoque l\'échauffement d\'un câble enroulé traversé par un courant ?',
+    flashOptions: ['L\'effet Joule (P = R·I²)', 'L\'induction magnétique', 'La capacité parasite'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_04',
+    theme: 'Sécurité NF C 18-510',
+    badge: 'Protocole VAT',
+    title: 'Pourquoi tester le VAT sur une source connue AVANT et APRÈS la mesure ?',
+    fact: 'Imagine que les piles de ton Vérificateur d\'Absence de Tension (VAT) meurent juste avant ou pendant ton contrôle : l\'écran affiche « 0 V » alors que le conducteur est sous 230 V ! En testant le VAT sur une prise sous tension AVANT, puis sur le circuit consigné, puis à nouveau sur la source connue APRÈS, tu prouves que l\'appareil fonctionnait pendant toute l\'opération.',
+    proTip: 'Ne jamais utiliser un tournevis testeur lumineux ou un multimètre réglé sur un mauvais calibre pour une VAT réglementaire.',
+    flashQ: 'Quand doit-on vérifier le bon fonctionnement d\'un VAT ?',
+    flashOptions: ['Avant ET après la mesure sur l\'ouvrage', 'Uniquement le lundi matin', 'Seulement si la LED clignote'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_05',
+    theme: 'Norme & Couleurs',
+    badge: 'Seuil Vital 30 mA',
+    title: 'Pourquoi les différentiels domestiques déclenchent-ils à 30 mA ?',
+    fact: 'Le cœur humain fonctionne grâce à de minuscules impulsions électriques. Dès 10 mA, les muscles se contractent (tétanisation : impossible de lâcher le fil). À partir de 30 mA à 50 Hz, le courant perturbe le rythme cardiaque et déclenche une fibrillation ventriculaire mortelle en moins d\'une seconde (75 mA). Le DDR 30 mA coupe en moins de 30 millisecondes !',
+    proTip: 'Un différentiel 30 mA ne protège qu\'en association avec une prise de terre : sans terre, le courant de fuite passe par ton corps.',
+    flashQ: 'À partir de quelle intensité alternative (50 Hz) apparaît le risque mortel de fibrillation cardiaque ?',
+    flashOptions: ['Dès 30 mA à 75 mA', 'Uniquement au-dessus de 10 A', 'Dès 0,5 mA'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_06',
+    theme: 'Réflexes de Terrain',
+    badge: 'Règle de Câblage',
+    title: 'Pourquoi ne jamais visser ou clipser un fil souple nu dans une borne rapide ?',
+    fact: 'Un conducteur rigide (H07V-U) possède une âme massive en cuivre qui résiste à la pression du ressort d\'une borne automatique (type Wago). Un fil souple multibrins (H07V-K), composé de dizaines de brins fins, s\'écrase sous la vis ou refuse d\'entrer dans la borne automatique : des brins s\'échappent et créent un mauvais contact (arc électrique et incendie).',
+    proTip: 'Pour raccorder un fil souple sur un bornier à vis, il faut obligatoirement sertir un embout de câblage isolé (ou utiliser des bornes à levier dédiées).',
+    flashQ: 'Que faut-il sertir à l\'extrémité d\'un conducteur souple multibrins avant de le visser dans un bornier ?',
+    flashOptions: ['Un embout de câblage (cosse)', 'Un domino en porcelaine', 'Du ruban isolant PVC'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_07',
+    theme: 'Chiffres & Abréviations',
+    badge: 'Piège d\'Examen',
+    title: 'Ne confonds plus jamais kW (Puissance) et kWh (Énergie) !',
+    fact: 'Le kilowatt (kW) est une puissance instantanée : c\'est la « vitesse » à laquelle un appareil consomme de l\'énergie (ex: un radiateur de 2 kW). Le kilowattheure (kWh) est une quantité d\'énergie consommée dans le temps (ex: ce radiateur de 2 kW allumé 3 heures consomme 2 × 3 = 6 kWh, facturés par le fournisseur).',
+    proTip: '1 kWh équivaut exactement à 3 600 000 Joules (1 Wh = 3 600 J).',
+    flashQ: 'Combien d\'énergie consomme un four de 2 500 W (2,5 kW) fonctionnant pendant 2 heures ?',
+    flashOptions: ['5 kWh', '1,25 kWh', '5 000 kW'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_08',
+    theme: 'Norme & Couleurs',
+    badge: 'NF C 15-100',
+    title: 'La règle des 20 % de réserve dans le tableau et 10 % sur les longueurs de câbles',
+    fact: 'Lors du dimensionnement d\'un tableau de répartition, la norme NF C 15-100 exige de laisser au moins 20 % d\'emplacements modulaires libres (pas de 18 mm) pour permettre les futures évolutions du logement (ajout d\'une clim, d\'un volet ou d\'une borne de recharge). Sur chantier, on ajoute aussi 10 % de marge aux longueurs de câbles mesurées sur plan pour les coudes et le dénudage.',
+    proTip: 'Un module standard mesure 17,5 à 18 mm de large. Une rangée standard comporte 13 ou 18 modules.',
+    flashQ: 'Quel pourcentage d\'emplacements libres minimum la norme NF C 15-100 impose-t-elle dans un tableau ?',
+    flashOptions: ['20 %', '5 %', '50 %'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_09',
+    theme: 'Histoire & Pionniers',
+    badge: '1800 — Alessandro Volta',
+    title: 'La pile de Volta (1800) et le sens conventionnel du courant',
+    fact: 'En 1800, le physicien italien Alessandro Volta invente la première pile électrique en empilant des disques de cuivre et de zinc séparés par du carton imbibé d\'eau salée. À l\'époque, les scientifiques ignorent l\'existence des électrons et décident par convention que le courant sort par la borne + et entre par la borne -. En réalité, les électrons (charges négatives) circulent du - vers le + !',
+    proTip: 'En schéma et en calcul, on conserve toujours le sens conventionnel du courant (du + vers le - à l\'extérieur du générateur).',
+    flashQ: 'Dans quel sens réel se déplacent les électrons dans un fil conducteur ?',
+    flashOptions: ['De la borne négative (-) vers la borne positive (+)', 'Du + vers le -', 'Ils restent immobiles'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_10',
+    theme: 'Norme & Couleurs',
+    badge: 'Disjoncteur Magnétothermique',
+    title: 'Comment un disjoncteur distingue-t-il une surcharge d\'un court-circuit ?',
+    fact: 'À l\'intérieur d\'un disjoncteur divisionnaire cohabitent deux mécanismes : 1) Le déclencheur THERMIQUE (un bilame de deux métaux qui se dilate et se courbe lentement en cas de surcharge prolongée, ex: 22 A sur un 16 A). 2) Le déclencheur MAGNÉTIQUE (un électroaimant qui percute instantanément le mécanisme d\'ouverture en cas de court-circuit brutal à plusieurs centaines d\'ampères).',
+    proTip: 'Les disjoncteurs domestiques ont généralement une courbe C (déclenchement magnétique entre 5 et 10 fois In).',
+    flashQ: 'Quel organe interne du disjoncteur assure la coupure instantanée lors d\'un court-circuit ?',
+    flashOptions: ['L\'électroaimant (déclencheur magnétique)', 'Le bilame (déclencheur thermique)', 'Le tore différentiel'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_11',
+    theme: 'Réflexes de Terrain',
+    badge: 'Chantier & Conduits',
+    title: 'Pourquoi la règle du tiers (1/3) dans les gaines ICTA et tubes IRL ?',
+    fact: 'La somme des sections extérieures des conducteurs (isolant compris) ne doit jamais dépasser le tiers (33 %) de la section intérieure du conduit. D\'une part, cela permet de tirer ou remplacer un fil ultérieurement avec un tire-fils sans arracher l\'isolant dans les coudes ; d\'autre part, l\'air restant dans la gaine évacue la chaleur.',
+    proTip: 'Formule officielle : n × S ≤ 1/3 Si.',
+    flashQ: 'Quelle proportion maximale de la section intérieure d\'un conduit les fils peuvent-ils occuper ?',
+    flashOptions: ['1/3 (un tiers)', '1/2 (la moitié)', '3/4 (trois quarts)'],
+    flashAns: 0
+  },
+  {
+    id: 'cult_12',
+    theme: 'Chiffres & Abréviations',
+    badge: 'Foudre & Parafoudre',
+    title: 'Qu\'est-ce que le niveau kéraunique (Nk) d\'un département ?',
+    fact: 'Le niveau kéraunique Nk représente le nombre de jours par an où l\'on entend gronder le tonnerre dans une région donnée. Lorsque Nk > 25 (soit une densité de foudroiement Ng > 2,5 impacts/km²/an, comme dans le sud et l\'est de la France), l\'installation d\'un parafoudre de Type 2 dans le tableau électrique devient obligatoire.',
+    proTip: 'Le parafoudre doit être raccordé au plus court (< 50 cm au total) entre les conducteurs actifs et le bornier de terre.',
+    flashQ: 'Au-dessus de quel niveau kéraunique Nk le parafoudre devient-il obligatoire ?',
+    flashOptions: ['Nk > 25', 'Nk > 5', 'Nk > 100'],
+    flashAns: 0
+  }
+];
+
+/* ============================================================================
+   3. SVG SYMBOLS DATABASE (14 OFFICIAL IEC 60617 / NF C 15-100 SYMBOLS)
+============================================================================ */
+const SYMBOLS_DB = [
+  {
+    id: 'sym_sa',
+    name: 'Interrupteur simple allumage (unipolaire)',
+    category: 'Commande',
+    rule: 'Cercle de base + trait oblique vers le haut à droite terminé par un crochet perpendiculaire.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linecap="round"><circle cx="45" cy="75" r="10"/><line x1="52" y1="68" x2="82" y2="32"/><line x1="82" y1="32" x2="92" y2="40"/></svg>`
+  },
+  {
+    id: 'sym_da',
+    name: 'Interrupteur double allumage',
+    category: 'Commande',
+    rule: 'Cercle de base avec deux traits obliques munis chacun d\'un crochet.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linecap="round"><circle cx="60" cy="78" r="10"/><line x1="53" y1="70" x2="30" y2="34"/><line x1="30" y1="34" x2="20" y2="41"/><line x1="67" y1="70" x2="90" y2="34"/><line x1="90" y1="34" x2="100" y2="41"/></svg>`
+  },
+  {
+    id: 'sym_vv',
+    name: 'Interrupteur va-et-vient (inverseur)',
+    category: 'Commande',
+    rule: 'Cercle central + deux branches opposées munies chacune d\'un crochet perpendiculaire.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linecap="round"><circle cx="60" cy="60" r="10"/><line x1="67" y1="53" x2="92" y2="28"/><line x1="92" y1="28" x2="100" y2="36"/><line x1="53" y1="67" x2="28" y2="92"/><line x1="28" y1="92" x2="20" y2="84"/></svg>`
+  },
+  {
+    id: 'sym_bp',
+    name: 'Bouton-poussoir (symbole architectural)',
+    category: 'Commande',
+    rule: 'Cercle extérieur + point plein concentrique au centre.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4"><circle cx="60" cy="60" r="22"/><circle cx="60" cy="60" r="7" class="fill-ink"/></svg>`
+  },
+  {
+    id: 'sym_pc',
+    name: 'Prise de courant 2P+T (avec terre)',
+    category: 'Prises',
+    rule: 'Demi-cercle ouvert vers le bas + trait vertical vers le haut + barre horizontale de terre.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linecap="round"><path d="M 32 76 A 28 28 0 0 1 88 76"/><line x1="60" y1="48" x2="60" y2="26"/><line x1="42" y1="26" x2="78" y2="26"/></svg>`
+  },
+  {
+    id: 'sym_lampe',
+    name: 'Point lumineux (Lampe)',
+    category: 'Éclairage',
+    rule: 'Cercle barré d\'une croix en X à 45°.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linecap="round"><circle cx="60" cy="60" r="26"/><line x1="42" y1="42" x2="78" y2="78"/><line x1="78" y1="42" x2="42" y2="78"/></svg>`
+  },
+  {
+    id: 'sym_terre',
+    name: 'Prise de terre (Liaison à la terre)',
+    category: 'Sécurité',
+    rule: 'Trait vertical descendant vers 3 traits horizontaux de largeur décroissante vers le bas.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linecap="round"><line x1="60" y1="24" x2="60" y2="62"/><line x1="30" y1="62" x2="90" y2="62"/><line x1="40" y1="76" x2="80" y2="76"/><line x1="50" y1="90" x2="70" y2="90"/></svg>`
+  },
+  {
+    id: 'sym_fusible',
+    name: 'Fusible (Coupe-circuit)',
+    category: 'Protection',
+    rule: 'Rectangle traversé de part en part par le trait du conducteur.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4"><line x1="60" y1="16" x2="60" y2="104"/><rect x="44" y="34" width="32" height="52"/></svg>`
+  },
+  {
+    id: 'sym_res',
+    name: 'Résistance (Conducteur ohmique)',
+    category: 'Composants',
+    rule: 'Rectangle vide relié par deux bornes axiales (sans trait interne).',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4"><line x1="14" y1="60" x2="34" y2="60"/><rect x="34" y="44" width="52" height="32"/><line x1="86" y1="60" x2="106" y2="60"/></svg>`
+  },
+  {
+    id: 'sym_condo',
+    name: 'Condensateur non polarisé',
+    category: 'Composants',
+    rule: 'Deux armatures parallèles égales séparées par un espace isolant.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4"><line x1="16" y1="60" x2="52" y2="60"/><line x1="52" y1="32" x2="52" y2="88"/><line x1="68" y1="32" x2="68" y2="88"/><line x1="68" y1="60" x2="104" y2="60"/></svg>`
+  },
+  {
+    id: 'sym_diode',
+    name: 'Diode de redressement',
+    category: 'Composants',
+    rule: 'Triangle (anode) pointant vers une barre verticale (cathode).',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4" stroke-linejoin="round"><line x1="16" y1="60" x2="104" y2="60"/><polygon points="42,38 42,82 78,60" class="fill-white"/><line x1="78" y1="36" x2="78" y2="84"/></svg>`
+  },
+  {
+    id: 'sym_classe2',
+    name: 'Double isolation (Matériel Classe II)',
+    category: 'Sécurité',
+    rule: 'Deux carrés concentriques : indique qu\'il est interdit de relier l\'appareil à la terre.',
+    svg: `<svg viewBox="0 0 120 120" class="w-full h-full stroke-ink fill-none" stroke-width="4"><rect x="28" y="28" width="64" height="64"/><rect x="44" y="44" width="32" height="32"/></svg>`
+  }
+];
+
+/* ============================================================================
+   4. 6 COMPLETE CROSSWORD GRIDS
+============================================================================ */
+const CROSSWORD_GRIDS = {
+  cw_grandeurs: {
+    id: 'cw_grandeurs',
+    title: 'Grille 1 : Grandeurs, Lois & Mesures',
+    rows: 9, cols: 11,
+    words: [
+      { num: 1, dir: 'H', row: 1, col: 1, word: 'TENSION', clue: 'Différence de potentiel mesurée en Volts (7)' },
+      { num: 2, dir: 'V', row: 1, col: 4, word: 'SERIE', clue: 'Branchement d\'un ampèremètre dans le circuit (5)' },
+      { num: 3, dir: 'H', row: 3, col: 3, word: 'HERTZ', clue: 'Unité de la fréquence du réseau français 50 ... (5)' },
+      { num: 4, dir: 'V', row: 2, col: 7, word: 'TORE', clue: 'Anneau magnétique d\'un bloc différentiel (4)' },
+      { num: 5, dir: 'H', row: 5, col: 1, word: 'AMPERE', clue: 'Unité de l\'intensité du courant électrique (6)' },
+      { num: 6, dir: 'H', row: 7, col: 2, word: 'WATT', clue: 'Unité de la puissance active P (4)' }
+    ]
+  },
+  cw_tableau: {
+    id: 'cw_tableau',
+    title: 'Grille 2 : Tableau Électrique & Conducteurs',
+    rows: 9, cols: 11,
+    words: [
+      { num: 1, dir: 'H', row: 1, col: 1, word: 'PHASE', clue: 'Conducteur actif rouge, marron ou noir (5)' },
+      { num: 2, dir: 'V', row: 1, col: 4, word: 'SERIE', clue: 'Association où les tensions s\'additionnent (5)' },
+      { num: 3, dir: 'H', row: 3, col: 2, word: 'NEUTRE', clue: 'Conducteur obligatoirement bleu clair (6)' },
+      { num: 4, dir: 'V', row: 0, col: 7, word: 'TERRE', clue: 'Conducteur de protection vert et jaune (5)' },
+      { num: 5, dir: 'H', row: 5, col: 0, word: 'FUSIBLE', clue: 'Cartouche qui fond en cas de surintensité (7)' },
+      { num: 6, dir: 'V', row: 4, col: 9, word: 'ICTA', clue: 'Gaine annelée cintrable pour encastrement (4)' },
+      { num: 7, dir: 'H', row: 7, col: 3, word: 'PEIGNE', clue: 'Barre de pontage alimentant les disjoncteurs (6)' }
+    ]
+  },
+  cw_montages: {
+    id: 'cw_montages',
+    title: 'Grille 3 : Montages d\'Éclairage & Appareillage',
+    rows: 9, cols: 11,
+    words: [
+      { num: 1, dir: 'H', row: 1, col: 1, word: 'NAVETTE', clue: 'Fil reliant deux interrupteurs va-et-vient (7)' },
+      { num: 2, dir: 'V', row: 1, col: 3, word: 'VMC', clue: 'Ventilation protégée par un disjoncteur 2 A (3)' },
+      { num: 3, dir: 'H', row: 3, col: 2, word: 'BOBINE', clue: 'Organe A1-A2 d\'un télérupteur ou contacteur (6)' },
+      { num: 4, dir: 'V', row: 2, col: 6, word: 'PINCE', clue: 'Outil à dénuder ou ampèremétrique (5)' },
+      { num: 5, dir: 'H', row: 5, col: 1, word: 'BURIN', clue: 'Outil de frappe pour saignées dans la brique (5)' },
+      { num: 6, dir: 'H', row: 7, col: 2, word: 'STARTER', clue: 'Petit composant d\'amorçage d\'un tube fluo (7)' }
+    ]
+  },
+  cw_securite: {
+    id: 'cw_securite',
+    title: 'Grille 4 : Sécurité NF C 18-510 & Réseaux VDI',
+    rows: 9, cols: 11,
+    words: [
+      { num: 1, dir: 'H', row: 1, col: 0, word: 'CADENAS', clue: 'Outil indispensable pour condamner un disjoncteur (7)' },
+      { num: 2, dir: 'V', row: 1, col: 3, word: 'ETOILE', clue: 'Topologie obligatoire du câblage RJ45 (6)' },
+      { num: 3, dir: 'H', row: 3, col: 2, word: 'VOLT', clue: 'Unité vérifiée lors d\'une VAT (4)' },
+      { num: 4, dir: 'V', row: 2, col: 8, word: 'GAIN', clue: 'Enveloppe isolante entourant les conducteurs (4)' },
+      { num: 5, dir: 'H', row: 5, col: 1, word: 'BALISAGE', clue: 'Protection collective délimitant la zone de travail (8)' },
+      { num: 6, dir: 'H', row: 7, col: 3, word: 'DTI', clue: 'Boîtier d\'arrivée opérateur dans la GTL (3)' }
+    ]
+  },
+  cw_lampes: {
+    id: 'cw_lampes',
+    title: 'Grille 5 : Lampes, Culots & Canalisations',
+    rows: 9, cols: 11,
+    words: [
+      { num: 1, dir: 'H', row: 1, col: 1, word: 'BALLAST', clue: 'Inductance limitant le courant d\'un tube fluo (7)' },
+      { num: 2, dir: 'V', row: 1, col: 3, word: 'LED', clue: 'Diode électroluminescente très basse consommation (3)' },
+      { num: 3, dir: 'H', row: 3, col: 2, word: 'CULOT', clue: 'Partie métallique E27, B22 ou GU10 d\'une lampe (5)' },
+      { num: 4, dir: 'V', row: 2, col: 6, word: 'TIERS', clue: 'Règle de remplissage maximal d\'un conduit (5)' },
+      { num: 5, dir: 'H', row: 5, col: 1, word: 'CUIVRE', clue: 'Métal conducteur le plus utilisé en bâtiment (6)' },
+      { num: 6, dir: 'H', row: 7, col: 2, word: 'GAINE', clue: 'Enveloppe extérieure protectrice d\'un câble (5)' }
+    ]
+  },
+  cw_triphase: {
+    id: 'cw_triphase',
+    title: 'Grille 6 : Triphasé, Moteurs & Énergie',
+    rows: 9, cols: 11,
+    words: [
+      { num: 1, dir: 'H', row: 1, col: 1, word: 'ETOILE', clue: 'Couplage triphasé avec point neutre (6)' },
+      { num: 2, dir: 'V', row: 1, col: 3, word: 'OHM', clue: 'Unité de la résistance électrique (3)' },
+      { num: 3, dir: 'H', row: 3, col: 2, word: 'JOULE', clue: 'Effet thermique P = R × I² dans les câbles (5)' },
+      { num: 4, dir: 'V', row: 2, col: 6, word: 'LINKY', clue: 'Compteur communicant mesurant les kWh (5)' },
+      { num: 5, dir: 'H', row: 5, col: 1, word: 'MOTEUR', clue: 'Convertit l\'énergie électrique en mécanique (6)' },
+      { num: 6, dir: 'H', row: 7, col: 2, word: 'FOUDRE', clue: 'Surtension atmosphérique arrêtée par parafoudre (6)' }
+    ]
+  }
+};
+
+/* ============================================================================
+   5. INSPECTOR CONSUEL SCENES (INTERACTIVE ERROR HUNT ON SVG)
+============================================================================ */
+const INSPECTOR_SCENES = {
+  scene_bathroom: {
+    id: 'scene_bathroom',
+    title: 'Audit Salle de Bain (NF C 15-100)',
+    briefing: 'Clique sur les 3 anomalies de sécurité présentes dans cette salle d\'eau !',
+    errors: [
+      { id: 'eb1', title: 'Spot 230 V dans le Volume 0 (baignoire)', bad: 'Luminaire 230 V placé à l\'intérieur de la baignoire.', fix: 'Volume 0 : seul un éclairage IPX7 en TBTS 12 V max (transformateur hors volumes 0, 1, 2) est autorisé.' },
+      { id: 'eb2', title: 'Prise 230 V 16A dans le Volume 2', bad: 'Prise de courant classique à 35 cm du bord de la baignoire.', fix: 'Volume 2 (0 à 60 cm) : interdit aux prises 230 V (seule une prise rasoir à transfo de séparation est admise).' },
+      { id: 'eb3', title: 'Absence de Liaison Équipotentielle (LES)', bad: 'Canalisation métallique en cuivre non reliée à la terre.', fix: 'Toutes les masses métalliques et tuyaux conducteurs d\'une salle d\'eau doivent être reliés au conducteur Vert/Jaune.' }
+    ],
+    renderSVG(found) {
+      return `<svg viewBox="0 0 460 250" class="w-full max-w-2xl mx-auto bg-sky-50 border-2 border-ink rounded-xl">
+        <rect x="20" y="15" width="420" height="215" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <rect x="40" y="35" width="140" height="135" fill="#FEF3C7" fill-opacity="0.75" stroke="#D97706" stroke-dasharray="5 3"/>
+        <text x="110" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400E">VOLUME 1 (h = 2,25m)</text>
+        <rect x="180" y="35" width="105" height="195" fill="#DBEAFE" fill-opacity="0.65" stroke="#2563EB" stroke-dasharray="5 3"/>
+        <text x="232" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E40AF">VOLUME 2 (60cm)</text>
+        <rect x="285" y="35" width="135" height="195" fill="#DCFCE7" fill-opacity="0.45" stroke="#16A34A" stroke-dasharray="5 3"/>
+        <text x="352" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">HORS VOLUME</text>
+        <path d="M 40 170 L 180 170 L 170 220 L 50 220 Z" fill="#93C5FD" stroke="#0F172A" stroke-width="2.5"/>
+        <text x="110" y="213" text-anchor="middle" font-size="10" font-weight="bold">VOLUME 0</text>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('eb1')">
+          <circle cx="110" cy="185" r="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+          <text x="110" y="189" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">230V</text>
+          ${found.includes('eb1') ? `<circle cx="110" cy="185" r="24" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('eb2')">
+          <rect x="225" y="118" width="42" height="34" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+          <text x="246" y="133" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">PC 16A</text>
+          <text x="246" y="145" text-anchor="middle" font-size="8" fill="#DC2626">230V</text>
+          ${found.includes('eb2') ? `<circle cx="246" cy="135" r="26" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('eb3')">
+          <rect x="368" y="115" width="12" height="115" fill="#D97706" stroke="#0F172A" stroke-width="1.5"/>
+          <rect x="330" y="180" width="90" height="24" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="375" y="195" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#DC2626">Tuyau Cu sans PE</text>
+          ${found.includes('eb3') ? `<circle cx="375" cy="192" r="26" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+      </svg>`;
+    }
+  },
+  scene_panel: {
+    id: 'scene_panel',
+    title: 'Audit Tableau Électrique Résidentiel',
+    briefing: 'Repère les 3 non-conformités NF C 15-100 sur cette rangée de tableau !',
+    errors: [
+      { id: 'ep1', title: 'Plaque de cuisson sous DDR Type AC', bad: 'L\'interrupteur différentiel en tête est un Type AC.', fix: 'Les plaques de cuisson, lave-linge et bornes IRVE exigent un DDR 30 mA Type A.' },
+      { id: 'ep2', title: 'Circuit Plaque 32 A câblé en 2,5 mm²', bad: 'Section de conducteur insuffisante (2,5 mm² au lieu de 6 mm²).', fix: 'Un circuit spécialisé 32 A doit être alimenté en cuivre 6 mm².' },
+      { id: 'ep3', title: 'VMC protégée par porte-fusible', bad: 'Coupe-circuit à cartouche fusible sur la VMC.', fix: 'Les fusibles sont interdits pour la VMC : installer un disjoncteur 2 A en 1,5 mm².' }
+    ],
+    renderSVG(found) {
+      return `<svg viewBox="0 0 460 235" class="w-full max-w-2xl mx-auto bg-slate-100 border-2 border-ink rounded-xl">
+        <rect x="25" y="18" width="410" height="198" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+        <line x1="40" y1="118" x2="420" y2="118" stroke="#94A3B8" stroke-width="6"/>
+        <text x="230" y="38" text-anchor="middle" font-size="11.5" font-weight="bold">RANGÉE TABLEAU DE RÉPARTITION</text>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('ep1')">
+          <rect x="55" y="62" width="65" height="110" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <text x="87" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E40AF">ID 30mA</text>
+          <text x="87" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#DC2626">TYPE AC</text>
+          <text x="87" y="152" text-anchor="middle" font-size="9">40 A</text>
+          ${found.includes('ep1') ? `<circle cx="87" cy="117" r="30" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+        <line x1="87" y1="57" x2="345" y2="57" stroke="#DC2626" stroke-width="3"/>
+        <g>
+          <rect x="135" y="62" width="45" height="110" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+          <text x="157" y="85" text-anchor="middle" font-size="10" font-weight="bold">C16</text>
+          <text x="157" y="142" text-anchor="middle" font-size="8.5" fill="#16A34A">Prises</text>
+          <text x="157" y="157" text-anchor="middle" font-size="8.5" fill="#16A34A">2,5 mm²</text>
+        </g>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('ep2')">
+          <rect x="202" y="62" width="78" height="110" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+          <text x="241" y="85" text-anchor="middle" font-size="10" font-weight="bold" fill="#DC2626">C32 Plaque</text>
+          <text x="241" y="142" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">Fil 2,5 mm²</text>
+          <text x="241" y="157" text-anchor="middle" font-size="8" fill="#DC2626">(sous Type AC)</text>
+          ${found.includes('ep2') ? `<circle cx="241" cy="117" r="30" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('ep3')">
+          <rect x="300" y="62" width="78" height="110" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+          <text x="339" y="85" text-anchor="middle" font-size="10" font-weight="bold" fill="#DC2626">FUSIBLE</text>
+          <text x="339" y="142" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">Circuit VMC</text>
+          <text x="339" y="157" text-anchor="middle" font-size="8" fill="#DC2626">1,5 mm²</text>
+          ${found.includes('ep3') ? `<circle cx="339" cy="117" r="30" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+      </svg>`;
+    }
+  },
+  scene_lighting: {
+    id: 'scene_lighting',
+    title: 'Contrôle d\'un Montage Simple Allumage',
+    briefing: 'Clique sur les 2 fautes graves de câblage sur ce schéma !',
+    errors: [
+      { id: 'el1', title: 'L\'interrupteur coupe le Neutre au lieu de la Phase', bad: 'Le fil bleu (Neutre) est coupé par S1, laissant la douille sous tension en permanence.', fix: 'L\'interrupteur doit TOUJOURS couper la Phase (fil rouge/marron).' },
+      { id: 'el2', title: 'Fil Vert/Jaune utilisé comme conducteur actif', bad: 'Le conducteur de protection sert de retour lampe.', fix: 'Le Vert/Jaune est exclusivement réservé à la terre.' }
+    ],
+    renderSVG(found) {
+      return `<svg viewBox="0 0 460 225" class="w-full max-w-2xl mx-auto bg-white border-2 border-ink rounded-xl">
+        <text x="230" y="26" text-anchor="middle" font-size="11.5" font-weight="bold">SCHÉMA SIMPLE ALLUMAGE À INSPECTER</text>
+        <rect x="40" y="50" width="60" height="120" rx="6" fill="#F1F5F9" stroke="#0F172A" stroke-width="2"/>
+        <text x="70" y="75" text-anchor="middle" font-size="10" font-weight="bold">Disj 10A</text>
+        <text x="55" y="160" font-size="10" font-weight="bold" fill="#2563EB">N</text>
+        <text x="80" y="160" font-size="10" font-weight="bold" fill="#DC2626">L</text>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('el1')">
+          <polyline points="55,170 55,192 160,192 160,92 180,92" fill="none" stroke="#2563EB" stroke-width="3"/>
+          <circle cx="185" cy="92" r="4" fill="#2563EB"/>
+          <line x1="185" y1="92" x2="210" y2="77" stroke="#2563EB" stroke-width="3"/>
+          <circle cx="215" cy="92" r="4" fill="#2563EB"/>
+          <line x1="215" y1="92" x2="310" y2="92" stroke="#2563EB" stroke-width="3"/>
+          <text x="197" y="65" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">S1 sur Neutre !</text>
+          ${found.includes('el1') ? `<circle cx="197" cy="87" r="28" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+        <circle cx="330" cy="92" r="18" fill="#FEF3C7" stroke="#0F172A" stroke-width="2"/>
+        <line x1="318" y1="80" x2="342" y2="104" stroke="#0F172A" stroke-width="2"/>
+        <line x1="342" y1="80" x2="318" y2="104" stroke="#0F172A" stroke-width="2"/>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('el2')">
+          <polyline points="350,92 390,92 390,162 85,162 85,170" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="8 6"/>
+          <text x="315" y="152" text-anchor="middle" font-size="9" font-weight="bold" fill="#DC2626">Fil Vert/Jaune actif !</text>
+          ${found.includes('el2') ? `<circle cx="330" cy="157" r="28" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+      </svg>`;
+    }
+  },
+  scene_multimeter: {
+    id: 'scene_multimeter',
+    title: 'Contrôle des Mesures au Multimètre',
+    briefing: 'Trouve les 2 erreurs de protocole ou de branchement sur ce banc !',
+    errors: [
+      { id: 'em1', title: 'Ampèremètre branché en parallèle', bad: 'L\'ampèremètre est monté en dérivation sur la lampe.', fix: 'Un ampèremètre se branche toujours en SÉRIE (en parallèle, il crée un court-circuit).' },
+      { id: 'em2', title: 'Ohmmètre utilisé sous tension', bad: 'Mesure de résistance en Ohms sur un circuit alimenté en 230 V.', fix: 'Toute mesure à l\'ohmmètre ou de continuité se fait HORS TENSION.' }
+    ],
+    renderSVG(found) {
+      return `<svg viewBox="0 0 460 225" class="w-full max-w-2xl mx-auto bg-amber-50/40 border-2 border-ink rounded-xl">
+        <rect x="20" y="18" width="200" height="188" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="120" y="38" text-anchor="middle" font-size="11" font-weight="bold">MONTAGE 1 : Intensité</text>
+        <line x1="50" y1="62" x2="190" y2="62" stroke="#DC2626" stroke-width="2.5"/>
+        <line x1="50" y1="182" x2="190" y2="182" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="50" y1="62" x2="50" y2="182" stroke="#0F172A" stroke-width="2"/>
+        <circle cx="50" cy="122" r="14" fill="#FEF3C7" stroke="#0F172A" stroke-width="2"/>
+        <text x="50" y="126" text-anchor="middle" font-size="9.5" font-weight="bold">230V</text>
+        <line x1="110" y1="62" x2="110" y2="182" stroke="#0F172A" stroke-width="2"/>
+        <circle cx="110" cy="122" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <line x1="100" y1="112" x2="120" y2="132" stroke="#0F172A" stroke-width="2"/>
+        <line x1="120" y1="112" x2="100" y2="132" stroke="#0F172A" stroke-width="2"/>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('em1')">
+          <line x1="165" y1="62" x2="165" y2="182" stroke="#DC2626" stroke-width="2"/>
+          <circle cx="165" cy="122" r="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="165" y="127" text-anchor="middle" font-size="13" font-weight="bold" fill="#DC2626">A</text>
+          ${found.includes('em1') ? `<circle cx="165" cy="122" r="26" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+        <rect x="240" y="18" width="200" height="188" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="340" y="38" text-anchor="middle" font-size="11" font-weight="bold">MONTAGE 2 : Résistance</text>
+        <rect x="260" y="52" width="75" height="20" rx="4" fill="#DC2626"/>
+        <text x="297" y="66" text-anchor="middle" font-size="9" font-weight="bold" fill="#FFFFFF">SOUS TENSION</text>
+        <line x1="270" y1="88" x2="380" y2="88" stroke="#DC2626" stroke-width="2.5"/>
+        <line x1="270" y1="182" x2="380" y2="182" stroke="#2563EB" stroke-width="2.5"/>
+        <rect x="295" y="120" width="40" height="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <line x1="315" y1="88" x2="315" y2="120" stroke="#0F172A" stroke-width="2"/>
+        <line x1="315" y1="140" x2="315" y2="182" stroke="#0F172A" stroke-width="2"/>
+        <g class="cursor-pointer" onclick="triggerInspectorHit('em2')">
+          <circle cx="385" cy="130" r="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="385" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#DC2626">Ω</text>
+          <line x1="315" y1="103" x2="385" y2="112" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="315" y1="158" x2="385" y2="148" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+          ${found.includes('em2') ? `<circle cx="385" cy="130" r="26" fill="none" stroke="#16A34A" stroke-width="3"/>` : ''}
+        </g>
+      </svg>`;
+    }
+  }
+};
+
+/* ============================================================================
+   6. 10 COMPREHENSIVE CHAPTERS WITH 12 DIFFERENT MINI-GAME MECHANICS
+============================================================================ */
+const CHAPTERS_DATA = [
+  {
+    id: 'ch01',
+    num: '01',
+    title: 'Grandeurs & Lois de l\'Électricité',
+    examTag: 'Électrotechnique • Maths-Sciences',
+    desc: 'Tension U, Intensité I, Résistance R, Loi d\'Ohm, Kirchhoff (mailles & nœuds), Puissance P et Énergie E.',
+    memo: [
+      { title: 'Loi d\'Ohm & Résistance', body: 'U = R × I (V = Ω × A). La résistance d\'un fil vaut R = ρ × L / S (plus le fil est long, plus R augmente ; plus la section S est grande, plus R diminue).' },
+      { title: 'Lois des circuits', body: 'En série : I est identique partout (I = I1 = I2) et U s\'additionne (U = U1 + U2). En dérivation (parallèle) : U est identique partout et I s\'additionne aux nœuds (I = I1 + I2).' },
+      { title: 'Puissance & Énergie', body: 'En continu : P = U × I (en Watts W). Pertes par effet Joule : Pj = R × I². Énergie : E = P × t (en Wh ou kWh, 1 Wh = 3 600 J).' }
+    ],
+    exercises: [
+      {
+        id: 'c1_cloze', type: 'cloze', title: 'Texte à trous : Les fondamentaux d\'un circuit',
+        text: 'La différence de potentiel entre deux points s\'appelle la [0] électrique, mesurée en [1] à l\'aide d\'un [2] branché en [3]. Le débit des électrons correspond à l\'[4], mesurée en [5] avec un ampèremètre branché en [6].',
+        blanks: ['tension', 'Volts', 'voltmètre', 'parallèle', 'intensité', 'Ampères', 'série'],
+        distractors: ['puissance', 'Watts', 'ohmmètre', 'étoile']
+      },
+      {
+        id: 'c1_match', type: 'match', title: 'Câblage par liens : Grandeurs & Unités SI',
+        instruction: 'Relie chaque grandeur à son unité et sa formule.',
+        pairs: [
+          { left: 'Tension électrique (U)', right: 'Volt (V) — U = R × I' },
+          { left: 'Intensité du courant (I)', right: 'Ampère (A) — I = P / U' },
+          { left: 'Résistance électrique (R)', right: 'Ohm (Ω) — R = ρ × L / S' },
+          { left: 'Puissance active (P)', right: 'Watt (W) — P = U × I' },
+          { left: 'Énergie électrique (E)', right: 'Kilowattheure (kWh) — E = P × t' }
+        ]
+      },
+      {
+        id: 'c1_calc', type: 'calc', title: 'Calcul Pro : Intensité d\'un convecteur',
+        prompt: 'Un convecteur de 2 300 W est branché sur le réseau 230 V. Calcule l\'intensité I qui le traverse.',
+        hint: 'I = P / U',
+        answer: 10, tol: 0.1, unit: 'A',
+        explanation: 'I = 2 300 / 230 = 10 A. Un câble 1,5 mm² protégé par disjoncteur 16 A convient.'
+      },
+      {
+        id: 'c1_cw', type: 'crossword', title: 'Mots Croisés : Grandeurs & Mesures',
+        gridId: 'cw_grandeurs'
+      }
+    ]
+  },
+  {
+    id: 'ch02',
+    num: '02',
+    title: 'Courant Alternatif Monophasé & Triphasé',
+    examTag: 'Électrotechnique • Réseaux',
+    desc: 'Signal sinusoïdal 50 Hz, période 20 ms, valeur efficace U = Umax/√2, cos φ, P/Q/S, Étoile (Y) et Triangle (Δ).',
+    memo: [
+      { title: 'Signal Sinusoïdal 50 Hz', body: 'En France : f = 50 Hz, période T = 1/f = 0,02 s = 20 ms. Valeur efficace U = 230 V, valeur crête Umax = 230 × √2 ≈ 325 V.' },
+      { title: 'Puissances en Alternatif', body: 'Apparente S = U × I (VA) | Active P = U × I × cos φ (W) | Réactive Q = U × I × sin φ (var). Facteur de puissance : cos φ = P / S.' },
+      { title: 'Triphasé 400 V', body: '3 phases déphasées de 120°. Tension simple V (phase-neutre) = 230 V ; tension composée U (entre phases) = 400 V (U = V × √3). Puissance : P = √3 × U × I × cos φ.' }
+    ],
+    exercises: [
+      {
+        id: 'c2_cloze', type: 'cloze', title: 'Texte à trous : Réseau alternatif & triphasé',
+        text: 'En France, la fréquence du réseau est de [0] Hz, soit une période de [1] ms. En triphasé, la tension simple entre phase et neutre vaut [2] V et la tension composée entre deux phases vaut [3] V. Pour convertir du courant continu en alternatif, on utilise un [4].',
+        blanks: ['50', '20', '230', '400', 'onduleur'],
+        distractors: ['60', '50', '120', '380', 'redresseur']
+      },
+      {
+        id: 'c2_calc', type: 'calc', title: 'Calcul Pro : Tension crête du secteur',
+        prompt: 'La tension efficace du secteur est U = 230 V. Calcule la valeur maximale (crête Umax) arrondie à l\'entier (√2 ≈ 1,414).',
+        hint: 'Umax = U × √2',
+        answer: 325, tol: 2, unit: 'V',
+        explanation: 'Umax = 230 × 1,414 = 325,3 V → 325 V.'
+      },
+      {
+        id: 'c2_tf', type: 'truefalse', title: 'Vrai ou Faux : Triphasé & Facteur de puissance',
+        statements: [
+          { q: 'Dans un récepteur triphasé équilibré couplé en étoile, le courant dans le neutre est nul.', ans: true, exp: 'VRAI ! La somme de trois courants identiques déphasés de 120° vaut zéro.' },
+          { q: 'Un couplage triangle nécessite le branchement du fil de neutre au centre des enroulements.', ans: false, exp: 'FAUX ! En triangle, chaque dipôle est branché entre deux phases (400 V), sans neutre.' },
+          { q: 'Pour relever un facteur de puissance cos φ trop faible, on installe une batterie de condensateurs.', ans: true, exp: 'VRAI ! Les condensateurs compensent l\'énergie réactive inductive des moteurs.' }
+        ]
+      },
+      {
+        id: 'c2_cw', type: 'crossword', title: 'Mots Croisés : Triphasé & Énergie',
+        gridId: 'cw_triphase'
+      }
+    ]
+  },
+  {
+    id: 'ch03',
+    num: '03',
+    title: 'Matériaux, Conducteurs, Sections & Conduits',
+    examTag: 'Technologie • Canalisation',
+    desc: 'Conducteurs/isolants, résistivité ρ, fils rigides/souples, sections 1,5 à 25 mm², conduits IRL/ICA/ICTA, règle du 1/3.',
+    memo: [
+      { title: 'Conducteurs & Isolants', body: 'Meilleurs conducteurs : Argent, Cuivre (ρ = 17·10⁻⁹ Ω·m), Or, Aluminium (transport HT car léger). Isolants : PVC, verre, air sec, porcelaine.' },
+      { title: 'Sections Normalisées Cuivre', body: '0,6 mm² (VDI RJ45) | 1,5 mm² (éclairage, VMC, prises ≤ 8) | 2,5 mm² (prises ≤ 12, four, LL, LV, CE) | 6 mm² (plaque 32 A) | 10 à 25 mm² (liaison compteur/tableau et câblette terre nu 25 mm²).' },
+      { title: 'Conduits & Règle du Tiers', body: 'IRL = Isolant Rigide Lisse (apparent). ICA / ICTA = Isolant Cintrable Annelé (encastré). Règle du tiers : n × S ≤ 1/3 Si.' }
+    ],
+    exercises: [
+      {
+        id: 'c3_bins', type: 'bins', title: 'Trieur d\'Atelier : Conducteurs vs Isolants vs Semi-conducteurs',
+        instruction: 'Classe chaque matériau dans le bon bac d\'atelier :',
+        bins: ['Bon Conducteur', 'Isolant Électrique', 'Semi-conducteur'],
+        items: [
+          { text: 'Cuivre (âme de câble)', bin: 0 },
+          { text: 'Gaine PVC d\'un fil H07V-U', bin: 1 },
+          { text: 'Silicium (transistor / diode)', bin: 2 },
+          { text: 'Aluminium (ligne aérienne HT)', bin: 0 },
+          { text: 'Air sec / Porcelaine', bin: 1 },
+          { text: 'Eau salée / Corps humain humide', bin: 0 }
+        ]
+      },
+      {
+        id: 'c3_decoder', type: 'decoder', title: 'Décodeur de Conduits & Règle du Tiers',
+        mode: 'conduit',
+        prompt: 'Tu dois passer dans un conduit encastré : 3 fils de 1,5 mm² (section ext. 8,55 mm² chacun) et 3 fils de 2,5 mm² (section ext. 11,9 mm² chacun). Calcule la section totale occupée par les fils, puis déduis la section intérieure minimale Si du conduit selon la règle du tiers (Si ≥ 3 × Stotale).'
+      },
+      {
+        id: 'c3_cloze', type: 'cloze', title: 'Texte à trous : Conduits et fils de bâtiment',
+        text: 'En pose apparente sur un mur de garage, on utilise des tubes rigides de type [0] fixés tous les 50 cm. En encastré dans les cloisons, on utilise des gaines annelées souples de type [1]. Un fil [2] est composé d\'un seul brin de cuivre massif (H07V-U), tandis qu\'un fil [3] est multibrins (H07V-K).',
+        blanks: ['IRL', 'ICTA', 'rigide', 'souple'],
+        distractors: ['TPC', 'MRL', 'blindé', 'nu']
+      }
+    ]
+  },
+  {
+    id: 'ch04',
+    num: '04',
+    title: 'Symboles Normalisés & Lecture de Schémas',
+    examTag: 'Représentation Graphique',
+    desc: 'Symboles IEC 60617, schémas architectural, développé, multifilaire, unifilaire, échelles de plans (1/50).',
+    memo: [
+      { title: 'Les 4 Schémas de l\'Électricien', body: 'Architectural : plan vu de dessus montrant l\'implantation dans les pièces. Développé : étude logique entre Phase (L) et Neutre (N). Multifilaire : tracé réel de tous les fils. Unifilaire : un seul trait barré indiquant le nombre de fils.' },
+      { title: 'Repérage Alphanumérique', body: 'Q = Disjoncteur / Protection | S = Interrupteur / Bouton-poussoir | KM = Contacteur | H = Voyant / Lampe | M = Moteur | T = Transformateur.' },
+      { title: 'Échelles de plans', body: 'À l\'échelle 1/50, 1 cm sur le plan représente 50 cm (0,50 m) dans la réalité.' }
+    ],
+    exercises: [
+      {
+        id: 'c4_draw1', type: 'draw', title: 'Atelier Dessin : Interrupteur Va-et-Vient',
+        symbolId: 'sym_vv'
+      },
+      {
+        id: 'c4_draw2', type: 'draw', title: 'Atelier Dessin : Prise de Courant 2P+T',
+        symbolId: 'sym_pc'
+      },
+      {
+        id: 'c4_match', type: 'match', title: 'Câblage par liens : Les 4 types de schémas',
+        instruction: 'Relie chaque schéma à son utilité exacte :',
+        pairs: [
+          { left: 'Schéma architectural', right: 'Plan de masse indiquant où poser prises et lampes' },
+          { left: 'Schéma développé', right: 'Analyse du fonctionnement électrique entre L et N' },
+          { left: 'Schéma multifilaire', right: 'Détail exact de chaque fil pour câbler sur chantier' },
+          { left: 'Schéma unifilaire', right: 'Arborescence du tableau et nombre de fils par gaine' }
+        ]
+      },
+      {
+        id: 'c4_calc', type: 'calc', title: 'Lecture de Plan : Conversion d\'échelle 1/50',
+        prompt: 'Sur un plan d\'implantation à l\'échelle 1/50, la distance mesurée à la règle entre le tableau et une prise du salon est de 14 cm. Quelle est la longueur réelle en mètres (m) ?',
+        hint: '1 cm plan = 0,50 m réel',
+        answer: 7, tol: 0.05, unit: 'm',
+        explanation: '14 cm × 50 = 700 cm = 7 mètres (auxquels on ajoutera 10 % de marge).'
+      }
+    ]
+  },
+  {
+    id: 'ch05',
+    num: '05',
+    title: 'Montages d\'Éclairage & Commande',
+    examTag: 'EP1 Réalisation',
+    desc: 'Simple/Double allumage, Va-et-vient, Permutateur, Télérupteur uni/bipolaire, Minuterie 3/4 fils, Détecteur, Variateur.',
+    memo: [
+      { title: 'Coupure de Phase Obligatoire', body: 'L\'interrupteur coupe TOUJOURS le fil de Phase (rouge). Le fil entre l\'interrupteur et la lampe s\'appelle le retour lampe (orange, violet, marron — jamais bleu ni vert/jaune).' },
+      { title: 'Va-et-Vient vs Télérupteur', body: 'Va-et-vient : 2 points de commande reliés par 2 navettes. Télérupteur : 3 points et plus avec boutons-poussoirs en parallèle (bobine A1/A2, contact 1-2).' },
+      { title: 'Minuterie 3 fils vs 4 fils', body: 'En 4 fils, le neutre va aux lampes et la phase aux boutons-poussoirs (permet l\'effet de préavis / réarmement). En 3 fils, le neutre est commun aux lampes et aux BP.' }
+    ],
+    exercises: [
+      {
+        id: 'c5_order', type: 'order', title: 'Chrono-Chantier : Câblage d\'un Va-et-Vient',
+        instruction: 'Ordonne le trajet du courant du disjoncteur jusqu\'au neutre :',
+        steps: [
+          'Sortie Phase (rouge 1,5 mm²) du disjoncteur divisionnaire 10 A',
+          'Raccordement sur la borne commune (L) du premier inverseur va-et-vient',
+          'Liaison par les deux fils navettes (1-1 et 2-2) entre les deux interrupteurs',
+          'Départ du fil retour lampe depuis la borne commune (L) du second interrupteur',
+          'Alimentation de la douille puis retour au disjoncteur par le Neutre (bleu)'
+        ]
+      },
+      {
+        id: 'c5_inspector', type: 'inspector', title: 'Inspecteur Consuel : Erreurs sur Simple Allumage',
+        sceneId: 'scene_lighting'
+      },
+      {
+        id: 'c5_cw', type: 'crossword', title: 'Mots Croisés : Montages & Outillage',
+        gridId: 'cw_montages'
+      },
+      {
+        id: 'c5_tf', type: 'truefalse', title: 'Vrai ou Faux : Appareillage d\'éclairage',
+        statements: [
+          { q: 'Dans un télérupteur, tous les boutons-poussoirs sont branchés en série les uns après les autres.', ans: false, exp: 'FAUX ! Les boutons-poussoirs sont câblés en PARALLÈLE afin que n\'importe lequel puisse alimenter la bobine A1-A2.' },
+          { q: 'Un variateur à 3 fils peut être commandé à distance depuis plusieurs boutons-poussoirs.', ans: true, exp: 'VRAI ! Contrairement au variateur 2 fils qui ne commande que d\'un seul endroit.' },
+          { q: 'Il est déconseillé d\'asservir un tube fluorescent classique avec starter à une minuterie.', ans: true, exp: 'VRAI ! Les allumages répétés usent prématurément les électrodes du tube fluo.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'ch06',
+    num: '06',
+    title: 'Lampes, Culots & Outillage d\'Atelier',
+    examTag: 'Technologie • Équipements',
+    desc: 'Incandescente, halogène, tube fluorescent (ballast + starter bilame), LED, culots E14/E27/B22/GU10/G13, pinces et tournevis.',
+    memo: [
+      { title: 'Tube Fluorescent', body: 'Fonctionne par photoluminescence : décharge dans vapeur de mercure → rayonnement UV → poudre fluorescente émet lumière visible. Nécessite un BALLAST (surtension d\'amorçage + limitation courant) et un STARTER (bilame).' },
+      { title: 'Code des Culots', body: 'E = Vis Edison (E14 : 14 mm, E27 : 27 mm standard, E40 : 40 mm Goliath) | B / BA = Baïonnette (B22 : 22 mm) | G = Broches (G4, G5.3, G13 : tube fluo) | GU10 = Spots 230 V à baïonnette/ergots.' },
+      { title: 'Outillage Isolé', body: 'Toujours utiliser des tournevis (plat, Phillips PH, Pozidriv PZ) et pinces (coupante, à dénuder, à becs) isolés 1 000 V (norme IEC 60900).' }
+    ],
+    exercises: [
+      {
+        id: 'c6_decoder', type: 'decoder', title: 'Atelier Identification : Décodeur de Culots de Lampes',
+        mode: 'socket',
+        prompt: 'Observe le culot affiché et sélectionne sa référence normalisée exacte !'
+      },
+      {
+        id: 'c6_match', type: 'match', title: 'Câblage par liens : Technologies d\'éclairage & Outils',
+        instruction: 'Relie chaque composant ou outil à son rôle précis :',
+        pairs: [
+          { left: 'Ballast de tube fluorescent', right: 'Génère la surtension d\'amorçage et limite le courant' },
+          { left: 'Starter à bilame', right: 'Préchauffe les électrodes du tube lors de l\'allumage' },
+          { left: 'Culot G13', right: 'Extrémité bi-broches (entraxe 13 mm) d\'un tube fluo' },
+          { left: 'Tournevis Tom Pouce', right: 'Manche et tige très courts pour espaces étroits' },
+          { left: 'Pince à becs ronds', right: 'Réalise des œillets sur fils rigides jusqu\'à 6 mm²' }
+        ]
+      },
+      {
+        id: 'c6_cw', type: 'crossword', title: 'Mots Croisés : Lampes & Canalisations',
+        gridId: 'cw_lampes'
+      }
+    ]
+  },
+  {
+    id: 'ch07',
+    num: '07',
+    title: 'Prises, Circuits Spécialisés & Tableau Électrique',
+    examTag: 'NF C 15-100 • Tableau',
+    desc: 'Prises 16A/20A (décompte doubles), prise commandée, plaque 32A, chauffe-eau HC, DDR 30 mA Type A/AC/HI, peignes.',
+    memo: [
+      { title: 'Prises Directes & Commandées', body: '1,5 mm² + Disj 16 A : max 8 socles. 2,5 mm² + Disj 20 A : max 12 socles. Une prise double compte pour 1 seul socle. Prise commandée : en 1,5 mm² sur circuit éclairage (max 2 prises par interrupteur).' },
+      { title: 'Circuits Spécialisés Obligatoires', body: 'Au moins 4 circuits spécialisés : 1 circuit 32 A en 6 mm² (plaque cuisson) + 3 circuits 20 A en 2,5 mm² (lave-linge, lave-vaisselle, four, sèche-linge, chauffe-eau).' },
+      { title: 'Choix des DDR 30 mA', body: 'Type A : obligatoire pour plaque de cuisson et lave-linge. Type AC : éclairage, prises courantes, chauffe-eau. Type F (Hpi/HI) : congélateur, informatique, alarme (immunité renforcée).' }
+    ],
+    exercises: [
+      {
+        id: 'c7_inspector', type: 'inspector', title: 'Inspecteur Consuel : Audit d\'un Tableau Électrique',
+        sceneId: 'scene_panel'
+      },
+      {
+        id: 'c7_match', type: 'match', title: 'Câblage par liens : Circuits, Sections & Protections',
+        instruction: 'Relie chaque récepteur à son câble et sa protection NF C 15-100 :',
+        pairs: [
+          { left: 'VMC (Ventilation)', right: '1,5 mm² — Disjoncteur 2 A (fusible interdit)' },
+          { left: 'Éclairage (max 8 points)', right: '1,5 mm² — Disjoncteur 10 A (ou 16 A)' },
+          { left: 'Lave-linge (spécialisé)', right: '2,5 mm² — Disj. 20 A sous DDR 30 mA Type A' },
+          { left: 'Plaque de cuisson mono', right: '6 mm² — Disj. 32 A sous DDR 30 mA Type A' },
+          { left: 'Congélateur / Serveur', right: '2,5 mm² — Disj. 20 A sous DDR 30 mA Type F (HI)' }
+        ]
+      },
+      {
+        id: 'c7_order', type: 'order', title: 'Chrono-Chantier : Câblage d\'un Tableau Électrique',
+        instruction: 'Ordonne les étapes de montage d\'un tableau de répartition :',
+        steps: [
+          'Fixer le coffret modulaire au mur (hauteur réglementaire entre 0,90 m et 1,80 m)',
+          'Clipser les interrupteurs différentiels 30 mA et disjoncteurs divisionnaires sur les rails DIN',
+          'Poser les peignes horizontaux Phase et Neutre sur l\'amont des disjoncteurs',
+          'Raccorder l\'arrivée générale (amont DDR) et la sortie DDR vers les peignes',
+          'Relier les départs Phase/Neutre de chaque circuit, tous les fils de terre au bornier PE, puis étiqueter'
+        ]
+      },
+      {
+        id: 'c7_cw', type: 'crossword', title: 'Mots Croisés : Tableau & Protections',
+        gridId: 'cw_tableau'
+      }
+    ]
+  },
+  {
+    id: 'ch08',
+    num: '08',
+    title: 'Courants Faibles & Installations Communicantes (VDI)',
+    examTag: 'VDI • Réseaux',
+    desc: 'GTL, coffret de communication, DTI, câblage RJ45 en étoile, coaxial fiche F, interphone/gâche 12V, bus RS-485.',
+    memo: [
+      { title: 'Coffret VDI & DTI', body: 'Situé dans la GTL (Gaine Technique Logement). Le DTI (Dispositif de Terminaison Intérieure) marque la limite entre le réseau opérateur et l\'installation privée.' },
+      { title: 'Règles de Pose VDI', body: 'Distribution OBLIGATOIRE en ÉTOILE (1 câble par prise RJ45, max 50 à 100 m). Cheminement séparé des courants forts 230 V. Chaque prise RJ45 doit être accompagnée d\'une prise 230 V à proximité.' },
+      { title: 'Bus Industriels & TV', body: 'TV coaxiale : connecteurs F et répartiteur. Bus RS-485 (Modbus) : paire torsadée blindée jusqu\'à 1 200 m avec résistances de terminaison 120 Ω aux deux extrémités.' }
+    ],
+    exercises: [
+      {
+        id: 'c8_cloze', type: 'cloze', title: 'Texte à trous : Coffret de communication résidentiel',
+        text: 'La ligne de l\'opérateur arrive dans la GTL sur le boîtier [0], qui délimite les responsabilités. Chaque socle mural [1] est desservi par un câble indépendant selon une topologie en [2]. Dans les goulottes, les câbles de communication doivent être [3] des conducteurs 230 V.',
+        blanks: ['DTI', 'RJ45', 'étoile', 'séparés'],
+        distractors: ['DDR', 'RJ11', 'série', 'torsadés']
+      },
+      {
+        id: 'c8_match', type: 'match', title: 'Câblage par liens : Supports & Protocoles VDI',
+        instruction: 'Relie chaque support ou protocole à sa caractéristique technique :',
+        pairs: [
+          { left: 'Câble UTP / FTP Catégorie 6', right: 'Ethernet jusqu\'à 1 à 10 Gbit/s (100 m max)' },
+          { left: 'Câble Coaxial + Fiche F', right: 'Signaux TV hertzienne et satellite' },
+          { left: 'Bus RS-485 (Modbus RTU)', right: 'Liaison jusqu\'à 1 200 m avec terminaison 120 Ω' },
+          { left: 'Portier interphone + gâche', right: 'Alimenté en Très Basse Tension de Sécurité (12 V)' }
+        ]
+      },
+      {
+        id: 'c8_tf', type: 'truefalse', title: 'Vrai ou Faux : Courants faibles',
+        statements: [
+          { q: 'Il est autorisé de repiquer une prise RJ45 sur une autre prise RJ45 pour économiser du câble.', ans: false, exp: 'FAUX ! Le câblage en étoile depuis le coffret de communication est obligatoire.' },
+          { q: 'Les prises RJ45 sont interdites dans les volumes 0, 1 et 2 d\'une salle de bain.', ans: true, exp: 'VRAI ! Elles ne sont admises qu\'en hors volume.' },
+          { q: 'Une gâche électrique de portier nécessite une section de câble plus forte que le circuit phonie.', ans: true, exp: 'VRAI ! La bobine d\'ouverture de la gâche appelle un courant nettement plus élevé.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'ch09',
+    num: '09',
+    title: 'Sécurité Électrique, NF C 18-510 & Salles d\'Eau',
+    examTag: 'Sécurité • Consignation',
+    desc: 'Électrisation/électrocution, 5 étapes de consignation, VAT, prise de terre ≤ 100 Ω, classes 0/I/II/III, IP, volumes SDB.',
+    memo: [
+      { title: 'Les 5 Étapes de Consignation', body: '1. Séparation | 2. Condamnation (cadenas + pancarte) | 3. Identification | 4. VAT (testée avant et après) | 5. MALT et CC (Mise à la terre et court-circuit).' },
+      { title: 'Classes de Matériel & Terre', body: 'Classe I : masse reliée à la terre. Classe II (double carré) : double isolation, NE PAS relier à la terre. Classe III (losange III) : TBTS ≤ 50 V AC. Prise de terre : R ≤ 100 Ω (idéal < 30 Ω).' },
+      { title: 'Volumes Salle de Bain', body: 'Volume 0 (fond baignoire) : IPX7, TBTS 12 V. Volume 1 (au-dessus jusqu\'à 2,25 m) : IPX4/IPX5, TBTS 12 V ou chauffe-eau horizontal. Volume 2 (60 cm autour) : IPX4, classe II ou prise rasoir TS. Hors volume : prises 230 V sous DDR 30 mA.' }
+    ],
+    exercises: [
+      {
+        id: 'c9_order', type: 'order', title: 'Chrono-Chantier : Les 5 Étapes de la Consignation',
+        instruction: 'Ordonne strictement les 5 étapes réglementaires NF C 18-510 :',
+        steps: [
+          '1. Séparation : ouvrir tous les conducteurs actifs (y compris le neutre)',
+          '2. Condamnation : poser un cadenas de verrouillage et une pancarte d\'interdiction',
+          '3. Identification : vérifier que l\'ouvrage consigné correspond bien au schéma',
+          '4. Vérification d\'Absence de Tension (VAT) : tester le VAT avant et après mesure',
+          '5. Mise à la terre et en court-circuit (MALT / CC) selon la tension'
+        ]
+      },
+      {
+        id: 'c9_inspector', type: 'inspector', title: 'Inspecteur Consuel : Conformité Salle de Bain',
+        sceneId: 'scene_bathroom'
+      },
+      {
+        id: 'c9_bins', type: 'bins', title: 'Trieur d\'Atelier : Volumes Salle de Bain (NF C 15-100)',
+        instruction: 'Classe chaque équipement dans le volume où il est autorisé :',
+        bins: ['Volume 0 (Baignoire)', 'Volume 2 (0 à 60 cm)', 'Hors Volume (> 60 cm)'],
+        items: [
+          { text: 'Éclairage immergé TBTS 12 V IPX7', bin: 0 },
+          { text: 'Prise rasoir à transformateur de séparation', bin: 1 },
+          { text: 'Prise de courant 230 V 16A (DDR 30 mA)', bin: 2 },
+          { text: 'Chauffage électrique fixe Classe II IPX4', bin: 1 },
+          { text: 'Lave-linge Classe I raccordé à la terre', bin: 2 }
+        ]
+      },
+      {
+        id: 'c9_draw', type: 'draw', title: 'Atelier Dessin : Symbole Double Isolation (Classe II)',
+        symbolId: 'sym_classe2'
+      }
+    ]
+  },
+  {
+    id: 'ch10',
+    num: '10',
+    title: 'Mesures EP2, Dépannage EP3, PSE & Compte-Rendu Pro',
+    examTag: 'EP2 • EP3 • PSE • Français',
+    desc: 'Continuité (< 2 Ω), isolement (> 1 MΩ), diagnostic de pannes, analyse des risques PSE, tri des déchets, rapport client.',
+    memo: [
+      { title: 'Contrôles Normatifs EP2', body: 'Continuité du conducteur de protection (PE) : R ≤ 2 Ω (hors tension). Résistance d\'isolement sous 500 V DC : R ≥ 1 MΩ (mégohmmètre).' },
+      { title: 'Diagnostic de Panne EP3', body: '1. Constater et sécuriser (consignation/VAT). 2. Mesurer tension au départ puis continuité/résistance sur le circuit coupé. 3. Une résistance de quelques ohms sur un fil court traduit un serrage oxydé ou desserré ; « OL » (infini) traduit un fil coupé.' },
+      { title: 'PSE & Compte-Rendu Pro', body: 'PSE : Danger → Situation dangereuse → Événement déclencheur → Dommage. Déchets DEEE et tubes fluo (mercure) → bordereau de suivi obligatoire. Rapport écrit : Contexte, Actions réalisées, Mesures relevées, Résultat et Sécurité.' }
+    ],
+    exercises: [
+      {
+        id: 'c10_diag', type: 'diagnostic', title: 'Diagnostic de Panne Express (EP3 Maintenance)',
+        cases: [
+          {
+            symptom: 'La prise de la cuisine ne fonctionne plus. Le disjoncteur 20 A n\'a pas déclenché et délivre bien 230 V en sortie.',
+            measurements: 'Circuit coupé (hors tension) : mesure de continuité sur le fil de phase entre le tableau et la prise → l\'ohmmètre affiche « OL » (résistance infinie).',
+            options: [
+              'Conducteur de phase coupé ou débranché dans une boîte de dérivation',
+              'Court-circuit franc entre Phase et Neutre',
+              'Défaut d\'isolement entre Neutre et Terre'
+            ],
+            ans: 0,
+            exp: '« OL » (Over Limit) signifie circuit ouvert : le conducteur est sectionné ou sorti de sa borne.'
+          },
+          {
+            symptom: 'Sur un câble 2,5 mm² de 20 m (résistance théorique aller-retour ≈ 0,28 Ω), tu mesures 5,4 Ω lors du contrôle de continuité.',
+            measurements: 'Continuité = 5,4 Ω (au lieu de 0,28 Ω attendu).',
+            options: [
+              'Mauvais contact : borne desserrée ou conducteur oxydé générant une résistance parasite',
+              'Valeur parfaitement normale pour du cuivre',
+              'Le fusible du multimètre est grillé'
+            ],
+            ans: 0,
+            exp: 'Une résistance de quelques ohms sur un conducteur court révèle un mauvais serrage ou de l\'oxydation (risque d\'échauffement).'
+          },
+          {
+            symptom: 'Lors de la mise en service d\'une installation neuve, le mégohmmètre sous 500 V DC indique 0,35 MΩ entre Phase et Terre.',
+            measurements: 'Résistance d\'isolement = 0,35 MΩ (seuil minimal normatif : 1 MΩ).',
+            options: [
+              'Défaut d\'isolement (isolant blessé ou humidité) : mise sous tension interdite !',
+              'Continuité de terre excellente',
+              'Installation conforme prête pour le Consuel'
+            ],
+            ans: 0,
+            exp: 'Toute valeur inférieure à 1 MΩ indique une fuite d\'isolement : il faut localiser et remplacer le tronçon défectueux avant mise sous tension.'
+          }
+        ]
+      },
+      {
+        id: 'c10_bins', type: 'bins', title: 'Trieur PSE : Gestion des Déchets de Chantier',
+        instruction: 'Classe chaque déchet dans la filière réglementaire :',
+        bins: ['Déchets Dangereux (BSD obligatoire)', 'Métaux Recyclables', 'DEEE / Équipements Électriques'],
+        items: [
+          { text: 'Tubes fluorescents et lampes fluocompactes (mercure)', bin: 0 },
+          { text: 'Chutes de câbles cuivre dénudés', bin: 1 },
+          { text: 'Vieux disjoncteurs et interphones hors service', bin: 2 },
+          { text: 'Batteries au plomb d\'éclairage de sécurité', bin: 0 },
+          { text: 'Chemins de câbles en acier galvanisé', bin: 1 }
+        ]
+      },
+      {
+        id: 'c10_report', type: 'report', title: 'Rédacteur de Compte-Rendu Pro (Français & Atelier)',
+        prompt: 'Complète ce rapport d\'intervention destiné au client et au tuteur de stage en choisissant les termes techniques exacts :',
+        text: 'Objet : Remplacement d\'un [0] défectueux. Après mise hors tension et vérification d\'[1] à l\'aide d\'un [2] homologué, j\'ai remplacé l\'appareil de calibre [3] sur le circuit prises 2,5 mm². J\'ai contrôlé le [4] des bornes, mesuré une résistance d\'isolement de 12 [5] et procédé à la remise en service.',
+        blanks: ['disjoncteur', 'absence de tension', 'VAT', '20 A', 'serrage', 'MΩ'],
+        distractors: ['transformateur', 'intensité', 'tournevis testeur', '2 A', 'vernis', 'mΩ']
+      },
+      {
+        id: 'c10_cw', type: 'crossword', title: 'Mots Croisés : Sécurité & Chantier',
+        gridId: 'cw_securite'
+      }
+    ]
+  }
+];
+
+/* ============================================================================
+   7. 18-MONTH STUDY ROADMAP (6 QUARTERS)
+============================================================================ */
+const ROADMAP_QUARTERS = [
+  {
+    q: 'Trimestre 1 (Mois 1 à 3)',
+    title: 'Fondations : Grandeurs, Sécurité & Outils',
+    coef: 'Bases Vitales',
+    tasks: [
+      { id: 't1_1', text: 'Maîtriser U, I, R, P, E et la Loi d\'Ohm sans hésiter (Chapitre 1)' },
+      { id: 't1_2', text: 'Connaître par cœur les 5 étapes de la consignation NF C 18-510 (Chapitre 9)' },
+      { id: 't1_3', text: 'Savoir utiliser le multimètre (V~, V=, Ω, Continuité) dans l\'Atelier Pratique' },
+      { id: 't1_4', text: 'Lire 15 fiches de Culture Générale du Jour pour acquérir les réflexes chantier' }
+    ]
+  },
+  {
+    q: 'Trimestre 2 (Mois 4 à 6)',
+    title: 'Schémas Normalisés & Montages d\'Éclairage',
+    coef: 'EP1 Coef 7',
+    tasks: [
+      { id: 't2_1', text: 'Dessiner de mémoire les 12 symboles IEC 60617 sur grille millimétrée (Chapitre 4)' },
+      { id: 't2_2', text: 'Distinguer schéma architectural, développé, multifilaire et unifilaire' },
+      { id: 't2_3', text: 'Câbler le Simple Allumage, Va-et-Vient et Télérupteur sur le Banc d\'Atelier' },
+      { id: 't2_4', text: 'Reconnaître tous les culots de lampes (E14, E27, B22, GU10, G13) (Chapitre 6)' }
+    ]
+  },
+  {
+    q: 'Trimestre 3 (Mois 7 à 9)',
+    title: 'Norme NF C 15-100 & Tableau de Répartition',
+    coef: 'Cœur de Métier',
+    tasks: [
+      { id: 't3_1', text: 'Associer chaque circuit à sa section (1,5 / 2,5 / 6 mm²) et son disjoncteur (Chapitre 7)' },
+      { id: 't3_2', text: 'Différencier DDR 30 mA Type A, Type AC et Type F (HI)' },
+      { id: 't3_3', text: 'Maîtriser les volumes 0, 1, 2 et indices IP des salles de bain (Chapitre 9)' },
+      { id: 't3_4', text: 'Réussir tous les scénarios d\'audit « Inspecteur Consuel » sans faute' }
+    ]
+  },
+  {
+    q: 'Trimestre 4 (Mois 10 à 12)',
+    title: 'Alternatif Monophasé, Triphasé & Mesures EP2',
+    coef: 'EP2 Coef 4',
+    tasks: [
+      { id: 't4_1', text: 'Maîtriser 50 Hz, période 20 ms, valeur efficace 230 V / 400 V et cos φ (Chapitre 2)' },
+      { id: 't4_2', text: 'Connaître les seuils normatifs EP2 : continuité PE ≤ 2 Ω et isolement ≥ 1 MΩ (Chapitre 10)' },
+      { id: 't4_3', text: 'Résoudre les 5 scénarios de panne au multimètre dans l\'Atelier Pratique' },
+      { id: 't4_4', text: 'Calculer une section de conduit selon la règle du tiers (Chapitre 3)' }
+    ]
+  },
+  {
+    q: 'Trimestre 5 (Mois 13 à 15)',
+    title: 'VDI, Courants Faibles, PSE & Dépannage EP3',
+    coef: 'EP3 Coef 2 • PSE Coef 1',
+    tasks: [
+      { id: 't5_1', text: 'Maîtriser le coffret VDI (DTI, RJ45 en étoile, coaxial fiche F, RS-485) (Chapitre 8)' },
+      { id: 't5_2', text: 'Appliquer la méthode d\'analyse des risques PSE (Danger → Situation → Dommage)' },
+      { id: 't5_3', text: 'Connaître les filières de tri des déchets DEEE et bordereaux de suivi' },
+      { id: 't5_4', text: 'Vider intégralement son Carnet d\'Erreurs (0 notion en attente)' }
+    ]
+  },
+  {
+    q: 'Trimestre 6 (Mois 16 à 18)',
+    title: 'Sprint Final & Simulations d\'Examen CAP',
+    coef: 'Objectif Mention',
+    tasks: [
+      { id: 't6_1', text: 'Atteindre au moins 90 % de maîtrise sur l\'ensemble des 10 chapitres du carnet' },
+      { id: 't6_2', text: 'Compléter les 6 grilles de Mots Croisés Techniques sans aide' },
+      { id: 't6_3', text: 'S\'entraîner à rédiger des comptes-rendus d\'intervention clairs et chiffrés' },
+      { id: 't6_4', text: 'Réussir l\'examen final du CAP Électricien en toute confiance !' }
+    ]
+  }
+];
+
+/* ============================================================================
+   8. PERSISTENT STATE & PROGRESS ENGINE
+============================================================================ */
+const STORAGE_KEY = 'elec_cahier_pro_v2';
+
+let state = {
+  tab: 'dashboard',
+  chapterId: null,
+  xp: 0,
+  streak: 0,
+  sound: true,
+  cultureIdx: 0,
+  cultureRead: {},
+  completedEx: {},
+  errorsLog: [],
+  roadmap: {},
+  cwSaved: {}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      state = { ...state, ...JSON.parse(raw) };
+      AudioEngine.enabled = state.sound !== false;
+    } else {
+      // Pick daily culture index based on day of year
+      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      state.cultureIdx = dayOfYear % CULTURE_CARDS.length;
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  refreshHUD();
+}
+
+function totalExercisesCount() {
+  return CHAPTERS_DATA.reduce((s, c) => s + c.exercises.length, 0);
+}
+
+function refreshHUD() {
+  const done = Object.keys(state.completedEx).length;
+  const total = totalExercisesCount();
+  const pct = Math.min(100, Math.round((done / total) * 100));
+  const lvl = Math.floor(state.xp / 250) + 1;
+  const barPct = Math.round(((state.xp % 250) / 250) * 100);
+
+  let rank = 'Apprenti 1ère Année';
+  if (lvl >= 10) rank = 'Maître Électricien';
+  else if (lvl >= 6) rank = 'Inspecteur Consuel';
+  else if (lvl >= 3) rank = 'Câbleur Confirmé';
+
+  document.getElementById('hud-rank').textContent = rank;
+  document.getElementById('hud-lvl').textContent = `Niv. ${lvl}`;
+  document.getElementById('hud-bar').style.width = `${barPct}%`;
+  document.getElementById('hud-xp').textContent = `${state.xp} XP`;
+  document.getElementById('hud-pct').textContent = `${pct}% CAP`;
+  document.getElementById('hud-streak').textContent = state.streak;
+  document.getElementById('nav-err-badge').textContent = state.errorsLog.length;
+  document.getElementById('sound-icon').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.id === `nav-${state.tab}`;
+    btn.className = active
+      ? 'nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 border-ink bg-safety text-ink shadow-[2px_2px_0px_#0F172A] transition flex items-center gap-2'
+      : 'nav-btn px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap border-2 border-transparent text-slate-600 hover:text-ink hover:bg-slate-100 transition flex items-center gap-2';
+  });
+}
+
+function addXP(pts, label = '') {
+  state.xp += pts;
+  state.streak += 1;
+  AudioEngine.success();
+  saveState();
+  notify(`+${pts} XP ${label ? '• ' + label : ''}`, 'ok');
+}
+
+function completeExercise(exId, pts = 50) {
+  if (!state.completedEx[exId]) {
+    state.completedEx[exId] = true;
+    addXP(pts, 'Atelier validé !');
+  } else {
+    AudioEngine.success();
+    notify('Activité déjà validée — Entraînement réussi !', 'info');
+  }
+  state.errorsLog = state.errorsLog.filter(e => e.id !== exId);
+  saveState();
+}
+
+function logMistake(exId, chapterTitle, exTitle, detail) {
+  state.streak = 0;
+  AudioEngine.error();
+  const found = state.errorsLog.find(e => e.id === exId);
+  const dateStr = new Date().toLocaleDateString('fr-FR');
+  if (found) {
+    found.detail = detail;
+    found.date = dateStr;
+  } else {
+    state.errorsLog.unshift({ id: exId, chapterTitle, exTitle, detail, date: dateStr });
+  }
+  saveState();
+}
+
+function notify(msg, type = 'info') {
+  const box = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const styles = {
+    ok: 'bg-emerald-600 text-white border-ink',
+    ko: 'bg-phase text-white border-ink',
+    info: 'bg-ink text-safety border-safety'
+  };
+  el.className = `${styles[type] || styles.info} border-2 px-4 py-2.5 rounded-xl shadow-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all duration-300`;
+  el.innerHTML = `<span>${type === 'ok' ? '✅' : type === 'ko' ? '⚡' : '💡'}</span><span>${msg}</span>`;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    setTimeout(() => el.remove(), 300);
+  }, 2800);
+}
+
+/* ============================================================================
+   9. ROUTER
+============================================================================ */
+function switchTab(tab) {
+  AudioEngine.click();
+  state.tab = tab;
+  if (tab !== 'carnet') state.chapterId = null;
+  saveState();
+  renderView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openChapter(chId) {
+  AudioEngine.click();
+  state.tab = 'carnet';
+  state.chapterId = chId;
+  saveState();
+  renderView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderView() {
+  const root = document.getElementById('main-content');
+  if (state.tab === 'dashboard') renderDashboardView(root);
+  else if (state.tab === 'carnet') {
+    if (state.chapterId) renderChapterDetailView(root, state.chapterId);
+    else renderCarnetGridView(root);
+  }
+  else if (state.tab === 'atelier') renderAtelierView(root);
+  else if (state.tab === 'erreurs') renderErrorsView(root);
+  else if (state.tab === 'plan') renderPlanView(root);
+}
+
+/* ============================================================================
+   10. TAB 1 : TABLEAU DE BORD & CULTURE GÉNÉRALE DU JOUR
+============================================================================ */
+let cultureFilterTheme = 'Tous';
+let dailyQuizAnswered = null;
+
+function renderDashboardView(container) {
+  const doneEx = Object.keys(state.completedEx).length;
+  const totalEx = totalExercisesCount();
+  const pct = Math.round((doneEx / totalEx) * 100);
+  const readCount = Object.keys(state.cultureRead).length;
+
+  const filteredCards = cultureFilterTheme === 'Tous'
+    ? CULTURE_CARDS
+    : CULTURE_CARDS.filter(c => c.theme === cultureFilterTheme);
+
+  if (state.cultureIdx >= filteredCards.length) state.cultureIdx = 0;
+  const card = filteredCards[state.cultureIdx] || CULTURE_CARDS[0];
+  const isRead = !!state.cultureRead[card.id];
+
+  const themes = ['Tous', 'Norme & Couleurs', 'Histoire & Pionniers', 'Réflexes de Terrain', 'Sécurité NF C 18-510', 'Chiffres & Abréviations'];
+
+  container.innerHTML = `
+    <!-- TOP WELCOME & STATS -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+      <div class="lg:col-span-8 workbook-card p-6 bg-gradient-to-br from-white via-amber-50/40 to-white flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-ink text-safety">Objectif CAP Électricien • 18 Mois</span>
+            <span class="text-xs font-bold text-slate-500">10 Chapitres • 12 Types de Mini-Jeux • 3 Bancs d'Atelier</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">Ton Carnet de Devoirs & d'Atelier</h2>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Chaque jour, imprègne-toi d'une anecdote métier ou d'une règle normative ci-dessous, puis avance pas à pas dans les 10 chapitres interactifs (dessin de symboles, mots croisés, câblage SVG, inspection Consuel, diagnostics de pannes).
+          </p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button onclick="switchTab('carnet')" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800 shadow-[3px_3px_0px_#D97706] transition">
+            📖 Ouvrir les 10 Chapitres
+          </button>
+          <button onclick="switchTab('atelier')" class="px-4 py-2.5 rounded-xl bg-white text-ink font-bold text-sm border-2 border-ink hover:bg-amber-50 transition">
+            🛠️ Banc de Câblage & Multimètre
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 workbook-card p-5 bg-ink text-white flex flex-col justify-between">
+        <div class="text-xs font-mono uppercase text-amber-300 font-bold">Tableau de Marche Apprenti</div>
+        <div class="grid grid-cols-2 gap-3 my-3">
+          <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
+            <div class="text-2xl font-extrabold font-mono text-safety">${pct}%</div>
+            <div class="text-[11px] text-slate-300">Programme CAP (${doneEx}/${totalEx})</div>
+          </div>
+          <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
+            <div class="text-2xl font-extrabold font-mono text-emerald-400">${readCount}/${CULTURE_CARDS.length}</div>
+            <div class="text-[11px] text-slate-300">Fiches Culture lues</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-300 flex items-center justify-between border-t border-slate-700 pt-2.5">
+          <span>Points de vigilance :</span>
+          <button onclick="switchTab('erreurs')" class="font-mono font-bold text-amber-300 underline">${state.errorsLog.length} à revoir →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED DAILY CULTURE CARD -->
+    <div class="workbook-card p-5 sm:p-7 mb-6 border-l-8 border-l-copper">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-slate-100">
+        <div>
+          <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">
+            💡 Culture Générale & Réflexe Élec du Jour
+          </span>
+          <span class="ml-2 text-xs font-mono text-slate-500">Fiche ${state.cultureIdx + 1} / ${filteredCards.length}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${themes.map(th => `
+            <button onclick="setCultureTheme('${th}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${cultureFilterTheme === th ? 'bg-ink text-safety border-ink' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-ink'}">
+              ${th}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold text-copper uppercase tracking-wider">${card.theme}</span>
+            <span class="text-xs text-slate-400">•</span>
+            <span class="text-xs font-mono text-slate-500">${card.badge}</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-ink mb-3">${card.title}</h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">${card.fact}</p>
+          <div class="p-3.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm text-amber-950">
+            <strong>🔧 Le Réflexe Pro sur le chantier :</strong> ${card.proTip}
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button onclick="markCultureRead('${card.id}')" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-ink transition ${isRead ? 'bg-emerald-600 text-white' : 'bg-safety text-ink hover:bg-amber-400'}">
+              ${isRead ? '✅ Fiche assimilée' : '📌 Marquer comme lu (+15 XP)'}
+            </button>
+            <button onclick="nextCultureCard(-1, ${filteredCards.length})" class="px-3.5 py-2 rounded-xl bg-white border-2 border-slate-300 font-bold text-xs hover:border-ink">← Précédente</button>
+            <button onclick="nextCultureCard(1, ${filteredCards.length})" class="px-4 py-2 rounded-xl bg-ink text-white border-2 border-ink font-bold text-xs hover:bg-slate-800">Découvrir une autre fiche →</button>
+          </div>
+        </div>
+
+        <!-- Mini Flash Check linked to the Culture Card -->
+        <div class="lg:col-span-5 bg-slate-900 text-white p-5 rounded-2xl border-2 border-ink">
+          <div class="text-xs font-mono uppercase text-amber-400 font-bold mb-1">⚡ Mini-Défi Flash (Ancre ta mémoire)</div>
+          <p class="text-sm font-bold mb-3 leading-snug">${card.flashQ}</p>
+          <div class="space-y-2">
+            ${card.flashOptions.map((opt, i) => {
+              let btnStyle = 'bg-slate-800 border-slate-700 hover:border-safety text-slate-100';
+              if (dailyQuizAnswered !== null) {
+                if (i === card.flashAns) btnStyle = 'bg-emerald-600 border-emerald-400 text-white font-bold';
+                else if (i === dailyQuizAnswered) btnStyle = 'bg-red-600 border-red-400 text-white';
+              }
+              return `
+                <button onclick="answerDailyFlash(${i}, ${card.flashAns}, '${card.id}')" class="w-full p-3 rounded-xl border-2 text-left text-xs sm:text-sm transition ${btnStyle}">
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK JUMP TO CHAPTERS -->
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-lg font-extrabold text-ink">Accès Rapide aux 10 Chapitres du Carnet</h3>
+      <button onclick="switchTab('carnet')" class="text-xs font-bold text-copper hover:underline">Voir tout le détail →</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      ${CHAPTERS_DATA.map(ch => {
+        const done = ch.exercises.filter(e => state.completedEx[e.id]).length;
+        const tot = ch.exercises.length;
+        return `
+          <div onclick="openChapter('${ch.id}')" class="workbook-card workbook-card-hover p-3.5 cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono font-extrabold text-[11px] px-2 py-0.5 rounded bg-ink text-safety">CH.${ch.num}</span>
+                <span class="font-mono text-[11px] font-bold ${done === tot ? 'text-emerald-600' : 'text-slate-500'}">${done}/${tot}</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-ink line-clamp-2 mt-1">${ch.title}</div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+              <div class="h-full ${done === tot ? 'bg-emerald-500' : 'bg-copper'}" style="width: ${Math.round((done/tot)*100)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function setCultureTheme(th) {
+  AudioEngine.click();
+  cultureFilterTheme = th;
+  state.cultureIdx = 0;
+  dailyQuizAnswered = null;
+  renderDashboardView(document.getElementById('main-content'));
+}
+
+function nextCultureCard(dir, len) {
+  AudioEngine.click();
+  state.cultureIdx = (state.cultureIdx + dir + len) % len;
+  dailyQuizAnswered = null;
+  saveState();
+  renderDashboardView(document.getElementById('main-content'));
+}
+
+function markCultureRead(cardId) {
+  if (!state.cultureRead[cardId]) {
+    state.cultureRead[cardId] = true;
+    addXP(15, 'Culture Pro assimilée');
+  } else {
+    AudioEngine.click();
+    notify('Fiche déjà enregistrée dans ta culture pro !', 'info');
+  }
+  renderDashboardView(document.getElementById('main-content'));
+}
+
+function answerDailyFlash(picked, correct, cardId) {
+  if (dailyQuizAnswered !== null) return;
+  dailyQuizAnswered = picked;
+  if (picked === correct) {
+    state.cultureRead[cardId] = true;
+    addXP(20, 'Défi Flash réussi !');
+  } else {
+    AudioEngine.error();
+    notify('Pas tout à fait ! Regarde la bonne réponse en vert.', 'ko');
+  }
+  renderDashboardView(document.getElementById('main-content'));
+}
+
+/* ============================================================================
+   11. TAB 2 : MON CARNET (10 CHAPTERS + 12 MINI-GAME MECHANICS)
+============================================================================ */
+function renderCarnetGridView(container) {
+  const typeBadges = {
+    draw: '✍️ Dessin',
+    crossword: '🧩 Mots croisés',
+    cloze: '📝 Texte à trous',
+    match: '🔗 Câblage liens',
+    inspector: '🔍 Inspecteur Consuel',
+    order: '⏱️ Chrono-chantier',
+    bins: '🗂️ Trieur d\'atelier',
+    truefalse: '⚡ Vrai / Faux',
+    decoder: '🔌 Décodeur visuel',
+    calc: '🧮 Calcul Pro',
+    diagnostic: '🩺 Diagnostic panne',
+    report: '📋 Rapport pro'
+  };
+
+  container.innerHTML = `
+    <div class="mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">📖 Mon Carnet d'Exercices (10 Chapitres Officiels)</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">
+        12 mécaniques interactives différentes réparties sur l'ensemble du programme CAP Électricien. Chaque chapitre débute par une fiche mémo synthétique.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      ${CHAPTERS_DATA.map(ch => {
+        const done = ch.exercises.filter(e => state.completedEx[e.id]).length;
+        const total = ch.exercises.length;
+        const pct = Math.round((done / total) * 100);
+        const isDone = done === total;
+
+        return `
+          <div onclick="openChapter('${ch.id}')" class="workbook-card workbook-card-hover p-5 cursor-pointer flex flex-col justify-between relative">
+            ${isDone ? `<div class="absolute top-3.5 right-3.5 stamp-conforme text-[10px]">CONFORME</div>` : ''}
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg bg-ink text-safety">CHAPITRE ${ch.num}</span>
+                <span class="text-xs font-bold text-slate-500">${ch.examTag}</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-ink mb-1.5">${ch.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${ch.desc}</p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono font-bold mb-1">
+                <span>Ateliers validés : ${done}/${total}</span>
+                <span class="${isDone ? 'text-emerald-600' : 'text-copper'}">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 border border-slate-300 rounded-full overflow-hidden mb-3">
+                <div class="h-full ${isDone ? 'bg-emerald-500' : 'bg-safety'} transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${ch.exercises.map(ex => {
+                  const ok = state.completedEx[ex.id];
+                  return `<span class="text-[11px] px-2 py-0.5 rounded-md border ${ok ? 'bg-emerald-50 border-emerald-400 text-emerald-800 font-bold' : 'bg-slate-50 border-slate-200 text-slate-600'}">${typeBadges[ex.type] || ex.type}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderChapterDetailView(container, chId) {
+  const ch = CHAPTERS_DATA.find(c => c.id === chId);
+  if (!ch) return renderCarnetGridView(container);
+
+  container.innerHTML = `
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="openChapter(null)" class="px-4 py-2 rounded-xl bg-white border-2 border-ink font-bold text-xs sm:text-sm hover:bg-slate-100 shadow-[2px_2px_0px_#0F172A]">
+        ← Retour aux 10 chapitres
+      </button>
+      <div class="flex flex-wrap gap-1.5">
+        ${CHAPTERS_DATA.map(c => `
+          <button onclick="openChapter('${c.id}')" class="w-8 h-8 rounded-lg font-mono font-bold text-xs border-2 ${c.id === ch.id ? 'bg-safety border-ink text-ink' : 'bg-white border-slate-300 text-slate-600 hover:border-ink'}">${c.num}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="workbook-card p-5 sm:p-6 mb-6 bg-ink text-white">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-safety text-ink">CHAPITRE ${ch.num}</span>
+        <span class="text-xs text-amber-300 font-semibold">${ch.examTag}</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-extrabold mt-1">${ch.title}</h2>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1">${ch.desc}</p>
+
+      <details class="mt-4 bg-white text-ink rounded-xl border-2 border-safety overflow-hidden" open>
+        <summary class="px-4 py-3 font-extrabold text-sm cursor-pointer bg-amber-100/80 hover:bg-amber-100 flex items-center justify-between select-none">
+          <span>📌 Fiche Mémo « L'Essentiel du Pro » (Clique pour plier/déplier)</span>
+          <span class="font-mono text-xs text-amber-900">Synthèse de cours</span>
+        </summary>
+        <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+          ${ch.memo.map(m => `
+            <div class="p-3.5 rounded-xl bg-paper border border-amber-300">
+              <div class="font-extrabold text-xs uppercase text-copper mb-1">${m.title}</div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${m.body}</p>
+            </div>
+          `).join('')}
+        </div>
+      </details>
+    </div>
+
+    <div class="space-y-6">
+      ${ch.exercises.map((ex, idx) => `
+        <div class="workbook-card p-5 sm:p-6" id="box-${ex.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-ink text-safety font-mono font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-ink">${ex.title}</h3>
+            </div>
+            <div id="badge-${ex.id}">
+              ${state.completedEx[ex.id]
+                ? `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`
+                : `<span class="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">À valider (+50 XP)</span>`}
+            </div>
+          </div>
+          <div id="widget-${ex.id}"></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  ch.exercises.forEach(ex => {
+    mountWidget(document.getElementById(`widget-${ex.id}`), ex, ch.title);
+  });
+}
+
+/* ============================================================================
+   12. ALL 12 INTERACTIVE GAME ENGINES
+============================================================================ */
+function mountWidget(el, ex, chTitle) {
+  switch (ex.type) {
+    case 'cloze':
+    case 'report': return renderClozeWidget(el, ex, chTitle);
+    case 'match': return renderMatchWidget(el, ex, chTitle);
+    case 'draw': return renderDrawWidget(el, ex, chTitle);
+    case 'crossword': return renderCrosswordWidget(el, ex, chTitle);
+    case 'inspector': return renderInspectorWidget(el, ex, chTitle);
+    case 'order': return renderOrderWidget(el, ex, chTitle);
+    case 'bins': return renderBinsWidget(el, ex, chTitle);
+    case 'truefalse': return renderTrueFalseWidget(el, ex, chTitle);
+    case 'decoder': return renderDecoderWidget(el, ex, chTitle);
+    case 'calc': return renderCalcWidget(el, ex, chTitle);
+    case 'diagnostic': return renderDiagnosticWidget(el, ex, chTitle);
+  }
+}
+
+/* --- 1 & 12: CLOZE & TECHNICAL REPORT BUILDER --- */
+function renderClozeWidget(container, ex, chTitle) {
+  const slots = new Array(ex.blanks.length).fill(null);
+  const bank = [...ex.blanks, ...(ex.distractors || [])].sort(() => Math.random() - 0.5);
+  const used = new Set();
+
+  function draw() {
+    let txt = ex.text;
+    ex.blanks.forEach((_, i) => {
+      const val = slots[i];
+      const pill = val
+        ? `<button onclick="window._clzDel_${ex.id}(${i})" class="inline-flex items-center gap-1 px-2.5 py-0.5 mx-1 rounded-lg bg-amber-100 border-2 border-copper font-mono font-bold text-ink text-xs sm:text-sm hover:bg-red-100 hover:border-phase transition">${val} ×</button>`
+        : `<span class="inline-block min-w-[85px] px-2 py-0.5 mx-1 border-b-2 border-dashed border-ink bg-slate-100 rounded text-center font-mono text-xs text-slate-400">[${i + 1}]</span>`;
+      txt = txt.replace(`[${i}]`, pill);
+    });
+
+    container.innerHTML = `
+      ${ex.prompt ? `<p class="text-xs sm:text-sm text-slate-600 mb-3">${ex.prompt}</p>` : ''}
+      <div class="p-4 rounded-xl bg-paper border-2 border-slate-200 text-sm sm:text-base leading-loose mb-4">${txt}</div>
+      <div class="mb-4">
+        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Étiquettes disponibles :</div>
+        <div class="flex flex-wrap gap-2">
+          ${bank.map((w, idx) => `
+            <button ${used.has(idx) ? 'disabled' : ''} onclick="window._clzAdd_${ex.id}(${idx})"
+              class="px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-bold border-2 transition ${used.has(idx) ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-not-allowed' : 'bg-white border-ink text-ink hover:bg-safety shadow-[2px_2px_0px_#0F172A]'}">
+              ${w}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="flex gap-2.5">
+        <button onclick="window._clzVal_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Valider</button>
+        <button onclick="window._clzRst_${ex.id}()" class="px-3.5 py-2 rounded-xl bg-white border-2 border-slate-300 font-bold text-xs">Réinitialiser</button>
+      </div>
+      <div id="fb-${ex.id}" class="mt-3"></div>
+    `;
+  }
+
+  window[`_clzAdd_${ex.id}`] = (idx) => {
+    const pos = slots.indexOf(null);
+    if (pos === -1) return;
+    AudioEngine.click();
+    slots[pos] = bank[idx];
+    used.add(idx);
+    draw();
+  };
+  window[`_clzDel_${ex.id}`] = (pos) => {
+    const val = slots[pos];
+    if (!val) return;
+    AudioEngine.click();
+    for (let idx of used) { if (bank[idx] === val) { used.delete(idx); break; } }
+    slots[pos] = null;
+    draw();
+  };
+  window[`_clzRst_${ex.id}`] = () => { slots.fill(null); used.clear(); draw(); };
+  window[`_clzVal_${ex.id}`] = () => {
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (slots.includes(null)) {
+      fb.innerHTML = `<p class="text-xs font-bold text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-300">⚠️ Remplis tous les trous avant de valider.</p>`;
+      return;
+    }
+    const ok = slots.every((v, i) => v.toLowerCase() === ex.blanks[i].toLowerCase());
+    if (ok) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Parfait ! Rédaction technique validée.</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm">❌ Erreur. Ordre attendu : <strong>${ex.blanks.join(' • ')}</strong></div>`;
+      logMistake(ex.id, chTitle, ex.title, `Attendu : ${ex.blanks.join(', ')}`);
+    }
+  };
+  draw();
+}
+
+/* --- 2: MATCHING WIRES --- */
+function renderMatchWidget(container, ex, chTitle) {
+  const colors = ['#DC2626', '#2563EB', '#16A34A', '#D97706', '#7C3AED'];
+  const rightList = ex.pairs.map((p, i) => ({ text: p.right, orig: i })).sort(() => Math.random() - 0.5);
+  let selL = null;
+  let links = {};
+
+  function draw() {
+    container.innerHTML = `
+      <p class="text-xs sm:text-sm text-slate-600 mb-3">${ex.instruction}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10">
+        <div class="space-y-2">
+          ${ex.pairs.map((p, lIdx) => {
+            const conn = links[lIdx] !== undefined;
+            const c = conn ? colors[lIdx % colors.length] : '#E2E8F0';
+            return `<button onclick="window._mL_${ex.id}(${lIdx})" class="w-full flex items-center justify-between p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-bold transition ${selL === lIdx ? 'bg-amber-100 border-copper ring-2 ring-amber-400' : 'bg-white border-ink hover:bg-slate-50'}">
+              <span>${p.left}</span>
+              <span class="w-4 h-4 rounded-full border-2 border-ink ml-2 flex-shrink-0" style="background:${c}"></span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="space-y-2">
+          ${rightList.map((r, rIdx) => {
+            const lKey = Object.keys(links).find(k => links[k] === rIdx);
+            const c = lKey !== undefined ? colors[lKey % colors.length] : '#E2E8F0';
+            return `<button onclick="window._mR_${ex.id}(${rIdx})" class="w-full flex items-center justify-between p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-medium bg-white border-ink hover:bg-slate-50 transition">
+              <span class="w-4 h-4 rounded-full border-2 border-ink mr-2 flex-shrink-0" style="background:${c}"></span>
+              <span class="flex-1">${r.text}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        ${Object.entries(links).map(([l, r]) => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-lg text-white font-bold" style="background:${colors[l % colors.length]}">Liaison ${Number(l)+1} ↔ ${Number(r)+1} <button onclick="window._mUn_${ex.id}(${l})" class="ml-1">×</button></span>`).join('')}
+      </div>
+      <div class="mt-4 flex gap-2.5">
+        <button onclick="window._mChk_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Tester la continuité</button>
+        <button onclick="window._mRst_${ex.id}()" class="px-3.5 py-2 rounded-xl bg-white border-2 border-slate-300 font-bold text-xs">Débrancher</button>
+      </div>
+      <div id="fb-${ex.id}" class="mt-3"></div>
+    `;
+  }
+
+  window[`_mL_${ex.id}`] = (l) => { AudioEngine.click(); selL = selL === l ? null : l; draw(); };
+  window[`_mR_${ex.id}`] = (r) => {
+    if (selL === null) { notify('Clique d\'abord sur une borne de gauche !', 'info'); return; }
+    AudioEngine.beepContinuity();
+    for (let k in links) if (links[k] === r) delete links[k];
+    links[selL] = r; selL = null; draw();
+  };
+  window[`_mUn_${ex.id}`] = (l) => { AudioEngine.click(); delete links[l]; draw(); };
+  window[`_mRst_${ex.id}`] = () => { links = {}; selL = null; draw(); };
+  window[`_mChk_${ex.id}`] = () => {
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (Object.keys(links).length < ex.pairs.length) {
+      fb.innerHTML = `<p class="text-xs font-bold text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-300">⚠️ Relie toutes les bornes avant de tester.</p>`;
+      return;
+    }
+    let okCount = 0;
+    ex.pairs.forEach((_, l) => { if (rightList[links[l]].orig === l) okCount++; });
+    if (okCount === ex.pairs.length) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Continuité parfaite sur les ${okCount} liaisons !</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm font-bold">❌ ${okCount}/${ex.pairs.length} liaisons justes. Corrige les câbles erronés !</div>`;
+      logMistake(ex.id, chTitle, ex.title, `Erreur d'appariement (${okCount}/${ex.pairs.length}).`);
+    }
+  };
+  draw();
+}
+
+/* --- 3: SYMBOL DRAWING CANVAS --- */
+function renderDrawWidget(container, ex, chTitle) {
+  const sym = SYMBOLS_DB.find(s => s.id === ex.symbolId) || SYMBOLS_DB[0];
+  let drawing = false, strokes = [], cur = [];
+
+  container.innerHTML = `
+    <div class="bg-ink text-white p-3.5 rounded-xl mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="text-[11px] font-mono uppercase text-safety">Symbole à dessiner (${sym.category}) :</span>
+        <div class="font-extrabold text-base sm:text-lg">${sym.name}</div>
+      </div>
+      <span class="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded border border-slate-700">IEC 60617 / NF C 15-100</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase text-slate-500 mb-1.5">Ta feuille millimétrée (souris ou doigt) :</div>
+        <div class="w-full aspect-square max-w-[260px] mx-auto border-2 border-ink rounded-xl bg-white overflow-hidden">
+          <canvas id="cv-${ex.id}" class="w-full h-full touch-none cursor-crosshair block"></canvas>
+        </div>
+        <div class="flex justify-center gap-2 mt-2">
+          <button id="cv-undo-${ex.id}" class="px-3 py-1.5 rounded-lg border-2 border-slate-300 bg-white text-xs font-bold">↩ Annuler</button>
+          <button id="cv-clr-${ex.id}" class="px-3 py-1.5 rounded-lg border-2 border-slate-300 bg-white text-xs font-bold text-phase">🗑️ Effacer</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-bold uppercase text-slate-500 mb-1.5">Corrigé Normalisé :</div>
+        <div id="cv-ref-${ex.id}" class="w-full aspect-square max-w-[260px] mx-auto border-2 border-dashed border-slate-400 rounded-xl bg-slate-50 flex flex-col items-center justify-center p-4 text-center">
+          <span class="text-3xl mb-2">📐</span>
+          <p class="text-xs text-slate-500">Trace le symbole à gauche puis affiche le corrigé officiel.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 text-center">
+      <button id="cv-rev-${ex.id}" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">🔍 Superposer & Comparer avec la norme</button>
+    </div>
+    <div id="fb-${ex.id}" class="mt-3"></div>
+  `;
+
+  const cv = document.getElementById(`cv-${ex.id}`);
+  const ctx = cv.getContext('2d');
+  const resize = () => {
+    const r = cv.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    ctx.scale(dpr, dpr);
+    redraw();
+  };
+  const redraw = () => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 20; y < h; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    strokes.forEach(s => {
+      if (s.length < 2) return;
+      ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
+      for (let i = 1; i < s.length; i++) ctx.lineTo(s[i].x, s[i].y);
+      ctx.stroke();
+    });
+  };
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: cx - r.left, y: cy - r.top };
+  };
+  cv.addEventListener('mousedown', e => { drawing = true; cur = [pos(e)]; strokes.push(cur); });
+  cv.addEventListener('mousemove', e => { if (!drawing) return; cur.push(pos(e)); redraw(); });
+  window.addEventListener('mouseup', () => drawing = false);
+  cv.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; cur = [pos(e)]; strokes.push(cur); }, { passive: false });
+  cv.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; cur.push(pos(e)); redraw(); }, { passive: false });
+  cv.addEventListener('touchend', () => drawing = false);
+  setTimeout(resize, 30);
+
+  document.getElementById(`cv-undo-${ex.id}`).onclick = () => { strokes.pop(); redraw(); };
+  document.getElementById(`cv-clr-${ex.id}`).onclick = () => { strokes = []; redraw(); };
+  document.getElementById(`cv-rev-${ex.id}`).onclick = () => {
+    if (!strokes.length) { notify('Dessine le symbole sur la grille avant de comparer !', 'info'); return; }
+    const ref = document.getElementById(`cv-ref-${ex.id}`);
+    ref.className = 'w-full aspect-square max-w-[260px] mx-auto border-2 border-emerald-600 rounded-xl bg-emerald-50/40 p-4 flex flex-col items-center justify-center';
+    ref.innerHTML = `<div class="w-36 h-36">${sym.svg}</div><span class="text-[11px] font-mono font-bold text-emerald-800 mt-1">Symbole Officiel</span>`;
+    document.getElementById(`fb-${ex.id}`).innerHTML = `
+      <div class="p-4 rounded-xl bg-amber-50 border-2 border-amber-400">
+        <p class="text-xs sm:text-sm text-ink mb-3"><strong>Règle de tracé :</strong> ${sym.rule}</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold">Ton dessin respecte-t-il ce tracé ?</span>
+          <button onclick="window._drOk_${ex.id}(true)" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs">✅ Oui, conforme (+50 XP)</button>
+          <button onclick="window._drOk_${ex.id}(false)" class="px-3.5 py-1.5 rounded-lg bg-phase text-white font-bold text-xs">❌ À retravailler</button>
+        </div>
+      </div>`;
+  };
+  window[`_drOk_${ex.id}`] = (ok) => {
+    if (ok) {
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      logMistake(ex.id, chTitle, ex.title, `Symbole « ${sym.name} » : ${sym.rule}`);
+      notify('Ajouté à ton Carnet d\'Erreurs !', 'ko');
+    }
+  };
+}
+
+/* --- 4: TECHNICAL CROSSWORDS --- */
+function renderCrosswordWidget(container, ex, chTitle) {
+  const g = CROSSWORD_GRIDS[ex.gridId] || CROSSWORD_GRIDS.cw_grandeurs;
+  const saved = state.cwSaved[g.id] || {};
+  const map = {};
+  g.words.forEach(w => {
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'H' ? w.row : w.row + i;
+      const c = w.dir === 'H' ? w.col + i : w.col;
+      const k = `${r}_${c}`;
+      if (!map[k]) map[k] = { letter: w.word[i], nums: [] };
+      if (i === 0) map[k].nums.push(w.num);
+    }
+  });
+
+  let tbl = `<div class="inline-block bg-ink p-2 rounded-xl border-2 border-ink overflow-x-auto max-w-full"><table class="border-collapse">`;
+  for (let r = 0; r < g.rows; r++) {
+    tbl += `<tr>`;
+    for (let c = 0; c < g.cols; c++) {
+      const k = `${r}_${c}`;
+      if (!map[k]) tbl += `<td class="p-0.5"><div class="w-[27px] h-[27px] sm:w-[34px] sm:h-[34px] bg-slate-800/70 rounded"></div></td>`;
+      else {
+        const badge = map[k].nums.length ? `<span class="absolute top-0 left-0.5 text-[9px] font-mono font-bold text-copper leading-none pointer-events-none">${map[k].nums.join('/')}</span>` : '';
+        tbl += `<td class="p-0.5"><div class="relative">${badge}<input type="text" maxlength="1" value="${saved[k] || ''}" id="cw_${ex.id}_${r}_${c}" oninput="window._cwIn_${ex.id}(this,${r},${c})" class="cw-cell"/></div></td>`;
+      }
+    }
+    tbl += `</tr>`;
+  }
+  tbl += `</table></div>`;
+
+  container.innerHTML = `
+    <div class="flex flex-col lg:flex-row gap-5 items-start">
+      <div class="max-w-full overflow-x-auto">${tbl}</div>
+      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+          <div class="font-extrabold text-xs uppercase text-amber-900 mb-1.5">➡️ Horizontalement</div>
+          <ul class="space-y-1 text-xs sm:text-sm">${g.words.filter(w => w.dir === 'H').map(w => `<li><strong class="font-mono text-copper">${w.num}.</strong> ${w.clue}</li>`).join('')}</ul>
+        </div>
+        <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
+          <div class="font-extrabold text-xs uppercase text-blue-900 mb-1.5">⬇️ Verticalement</div>
+          <ul class="space-y-1 text-xs sm:text-sm">${g.words.filter(w => w.dir === 'V').map(w => `<li><strong class="font-mono text-neutral">${w.num}.</strong> ${w.clue}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 flex gap-2.5">
+      <button onclick="window._cwChk_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Vérifier la grille</button>
+      <button onclick="window._cwHnt_${ex.id}()" class="px-3.5 py-2 rounded-xl bg-amber-100 border-2 border-amber-400 font-bold text-xs text-amber-900">💡 Révéler 1 lettre</button>
+    </div>
+    <div id="fb-${ex.id}" class="mt-3"></div>
+  `;
+
+  window[`_cwIn_${ex.id}`] = (el, r, c) => {
+    const v = el.value.toUpperCase().replace(/[^A-Z]/g, '');
+    el.value = v; el.classList.remove('ok', 'ko');
+    if (!state.cwSaved[g.id]) state.cwSaved[g.id] = {};
+    state.cwSaved[g.id][`${r}_${c}`] = v; saveState();
+    if (v) {
+      AudioEngine.click();
+      const nr = document.getElementById(`cw_${ex.id}_${r}_${c+1}`);
+      const nd = document.getElementById(`cw_${ex.id}_${r+1}_${c}`);
+      if (nr && !nr.value) nr.focus(); else if (nd && !nd.value) nd.focus();
+    }
+  };
+  window[`_cwHnt_${ex.id}`] = () => {
+    for (let k in map) {
+      const [r, c] = k.split('_');
+      const inp = document.getElementById(`cw_${ex.id}_${r}_${c}`);
+      if (inp && inp.value.toUpperCase() !== map[k].letter) {
+        inp.value = map[k].letter; inp.classList.add('ok');
+        if (!state.cwSaved[g.id]) state.cwSaved[g.id] = {};
+        state.cwSaved[g.id][k] = map[k].letter; saveState();
+        AudioEngine.beepContinuity(); return;
+      }
+    }
+  };
+  window[`_cwChk_${ex.id}`] = () => {
+    let tot = 0, ok = 0;
+    for (let k in map) {
+      tot++;
+      const [r, c] = k.split('_');
+      const inp = document.getElementById(`cw_${ex.id}_${r}_${c}`);
+      if (inp.value.toUpperCase() === map[k].letter) { inp.classList.add('ok'); inp.classList.remove('ko'); ok++; }
+      else { inp.classList.add('ko'); inp.classList.remove('ok'); }
+    }
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (ok === tot) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">🏆 Grille 100 % complétée !</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 60);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-400 text-amber-900 text-xs sm:text-sm font-bold">🔍 ${ok}/${tot} lettres justes.</div>`;
+      AudioEngine.error();
+    }
+  };
+}
+
+/* --- 5: INSPECTOR CONSUEL --- */
+function renderInspectorWidget(container, ex, chTitle) {
+  const sc = INSPECTOR_SCENES[ex.sceneId] || INSPECTOR_SCENES.scene_bathroom;
+  let found = [];
+
+  function draw() {
+    container.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="text-xs sm:text-sm font-bold text-slate-700">🔎 ${sc.briefing}</p>
+        <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-ink text-safety">Anomalies : ${found.length} / ${sc.errors.length}</span>
+      </div>
+      <div class="mb-4 select-none">${sc.renderSVG(found)}</div>
+      <div class="space-y-2">
+        ${found.map(id => {
+          const e = sc.errors.find(x => x.id === id);
+          return `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-xs">
+            <div class="font-extrabold text-emerald-900">✅ ${e.title}</div>
+            <div class="text-phase mt-0.5"><strong>Défaut :</strong> ${e.bad}</div>
+            <div class="text-emerald-950 mt-0.5"><strong>Norme NF C 15-100 :</strong> ${e.fix}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  window.triggerInspectorHit = (errId) => {
+    const owner = Object.values(INSPECTOR_SCENES).find(s => s.errors.some(e => e.id === errId));
+    if (!owner || owner.id !== sc.id) return;
+    if (!found.includes(errId)) {
+      found.push(errId);
+      AudioEngine.beepContinuity();
+      draw();
+      if (found.length === sc.errors.length) {
+        const b = document.getElementById(`badge-${ex.id}`);
+        if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+        completeExercise(ex.id, 60);
+      }
+    }
+  };
+  draw();
+}
+
+/* --- 6: CHRONO-CHANTIER (ORDERING) --- */
+function renderOrderWidget(container, ex, chTitle) {
+  let list = ex.steps.map((t, i) => ({ t, orig: i })).sort(() => Math.random() - 0.5);
+
+  function draw() {
+    container.innerHTML = `
+      <p class="text-xs sm:text-sm text-slate-600 mb-3">${ex.instruction}</p>
+      <div class="space-y-2 mb-4">
+        ${list.map((item, i) => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border-2 border-ink shadow-[2px_2px_0px_#0F172A]">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-safety text-ink font-mono font-extrabold text-xs">Étape ${i+1}</span>
+              <span class="text-xs sm:text-sm font-bold text-ink">${item.t}</span>
+            </div>
+            <div class="flex gap-1">
+              <button ${i === 0 ? 'disabled' : ''} onclick="window._orMv_${ex.id}(${i},-1)" class="px-2 py-1 rounded border border-slate-300 hover:bg-slate-100 disabled:opacity-30 font-bold text-xs">▲</button>
+              <button ${i === list.length-1 ? 'disabled' : ''} onclick="window._orMv_${ex.id}(${i},1)" class="px-2 py-1 rounded border border-slate-300 hover:bg-slate-100 disabled:opacity-30 font-bold text-xs">▼</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <button onclick="window._orChk_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Valider l'ordre</button>
+      <div id="fb-${ex.id}" class="mt-3"></div>
+    `;
+  }
+
+  window[`_orMv_${ex.id}`] = (i, d) => {
+    const j = i + d; if (j < 0 || j >= list.length) return;
+    AudioEngine.click(); [list[i], list[j]] = [list[j], list[i]]; draw();
+  };
+  window[`_orChk_${ex.id}`] = () => {
+    const ok = list.every((it, i) => it.orig === i);
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (ok) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Ordre chronologique parfait !</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm font-bold">❌ L'ordre des opérations n'est pas encore conforme.</div>`;
+      logMistake(ex.id, chTitle, ex.title, `Ordre exact : ${ex.steps.join(' → ')}`);
+    }
+  };
+  draw();
+}
+
+/* --- 7: TRIEUR D'ATELIER (SORTING BINS) --- */
+function renderBinsWidget(container, ex, chTitle) {
+  const placed = {}; // { itemIdx: binIdx }
+  let selectedItem = 0;
+
+  function draw() {
+    container.innerHTML = `
+      <p class="text-xs sm:text-sm text-slate-600 mb-3">${ex.instruction}</p>
+      <div class="flex flex-wrap gap-2 mb-4 p-3 rounded-xl bg-paper border border-slate-300">
+        ${ex.items.map((it, idx) => {
+          if (placed[idx] !== undefined) return '';
+          const isSel = selectedItem === idx;
+          return `<button onclick="window._bnSel_${ex.id}(${idx})" class="px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm border-2 transition ${isSel ? 'bg-safety border-ink text-ink ring-2 ring-amber-400' : 'bg-white border-ink text-ink hover:bg-slate-50'}">${it.text}</button>`;
+        }).join('') || `<span class="text-xs font-mono text-slate-500">Tous les éléments ont été classés dans les bacs !</span>`}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-${ex.bins.length} gap-3 mb-4">
+        ${ex.bins.map((bName, bIdx) => {
+          const inBin = ex.items.map((it, idx) => ({ ...it, idx })).filter(x => placed[x.idx] === bIdx);
+          return `
+            <div onclick="window._bnDrop_${ex.id}(${bIdx})" class="p-3.5 rounded-xl border-2 border-dashed border-ink bg-white hover:bg-amber-50/50 cursor-pointer min-h-[120px] transition">
+              <div class="font-extrabold text-xs uppercase text-ink bg-slate-100 px-2.5 py-1 rounded-lg mb-2 text-center border border-slate-300">${bName}</div>
+              <div class="space-y-1.5">
+                ${inBin.map(x => `
+                  <div onclick="event.stopPropagation(); window._bnRem_${ex.id}(${x.idx})" class="px-2.5 py-1 rounded-lg bg-amber-100 border border-copper text-xs font-bold flex items-center justify-between">
+                    <span>${x.text}</span><span class="text-phase ml-1">×</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <button onclick="window._bnChk_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Vérifier le tri</button>
+      <div id="fb-${ex.id}" class="mt-3"></div>
+    `;
+  }
+
+  window[`_bnSel_${ex.id}`] = (idx) => { AudioEngine.click(); selectedItem = idx; draw(); };
+  window[`_bnDrop_${ex.id}`] = (bIdx) => {
+    const nextUnplaced = selectedItem !== null && placed[selectedItem] === undefined
+      ? selectedItem
+      : ex.items.findIndex((_, i) => placed[i] === undefined);
+    if (nextUnplaced === -1) return;
+    AudioEngine.click();
+    placed[nextUnplaced] = bIdx;
+    selectedItem = ex.items.findIndex((_, i) => placed[i] === undefined);
+    draw();
+  };
+  window[`_bnRem_${ex.id}`] = (idx) => { AudioEngine.click(); delete placed[idx]; selectedItem = idx; draw(); };
+  window[`_bnChk_${ex.id}`] = () => {
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (Object.keys(placed).length < ex.items.length) {
+      fb.innerHTML = `<p class="text-xs font-bold text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-300">⚠️ Classe tous les éléments dans les bacs avant de vérifier.</p>`;
+      return;
+    }
+    const ok = ex.items.every((it, idx) => placed[idx] === it.bin);
+    if (ok) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Tri d'atelier 100 % conforme !</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm font-bold">❌ Certains éléments ne sont pas dans le bon bac. Clique sur un élément pour le retirer et le reclasser.</div>`;
+      logMistake(ex.id, chTitle, ex.title, 'Erreur de classement dans les bacs d\'atelier.');
+    }
+  };
+  draw();
+}
+
+/* --- 8: TRUE / FALSE --- */
+function renderTrueFalseWidget(container, ex, chTitle) {
+  const ans = {};
+  function draw() {
+    container.innerHTML = `
+      <div class="space-y-3 mb-4">
+        ${ex.statements.map((st, i) => `
+          <div class="p-3.5 rounded-xl bg-paper border-2 border-slate-200">
+            <p class="text-xs sm:text-sm font-bold text-ink mb-2.5">${i+1}. ${st.q}</p>
+            <div class="flex gap-2">
+              <button onclick="window._tfS_${ex.id}(${i},true)" class="px-4 py-1.5 rounded-lg font-bold text-xs border-2 ${ans[i] === true ? 'bg-emerald-600 text-white border-ink' : 'bg-white border-slate-300'}">VRAI</button>
+              <button onclick="window._tfS_${ex.id}(${i},false)" class="px-4 py-1.5 rounded-lg font-bold text-xs border-2 ${ans[i] === false ? 'bg-phase text-white border-ink' : 'bg-white border-slate-300'}">FAUX</button>
+            </div>
+            <div id="tf-e-${ex.id}-${i}" class="mt-2"></div>
+          </div>
+        `).join('')}
+      </div>
+      <button onclick="window._tfV_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Corriger</button>
+      <div id="fb-${ex.id}" class="mt-3"></div>
+    `;
+  }
+  window[`_tfS_${ex.id}`] = (i, v) => { AudioEngine.click(); ans[i] = v; draw(); };
+  window[`_tfV_${ex.id}`] = () => {
+    if (Object.keys(ans).length < ex.statements.length) { notify('Réponds à toutes les affirmations !', 'info'); return; }
+    let sc = 0;
+    ex.statements.forEach((st, i) => {
+      const ok = ans[i] === st.ans; if (ok) sc++;
+      document.getElementById(`tf-e-${ex.id}-${i}`).innerHTML = `<div class="p-2 rounded-lg text-xs font-medium ${ok ? 'bg-emerald-100 text-emerald-950' : 'bg-red-100 text-red-950'}">${ok ? '✅' : '❌'} ${st.exp}</div>`;
+    });
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (sc === ex.statements.length) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">🎯 Sans faute (${sc}/${ex.statements.length}) !</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-400 text-amber-900 text-xs sm:text-sm font-bold">Score : ${sc}/${ex.statements.length}.</div>`;
+      logMistake(ex.id, chTitle, ex.title, `Pièges Vrai/Faux (${sc}/${ex.statements.length}).`);
+    }
+  };
+  draw();
+}
+
+/* --- 9: SOCKET & CONDUIT DECODER --- */
+function renderDecoderWidget(container, ex, chTitle) {
+  if (ex.mode === 'conduit') {
+    container.innerHTML = `
+      <div class="p-4 rounded-xl bg-slate-900 text-white mb-4 text-xs sm:text-sm leading-relaxed">
+        ${ex.prompt}
+        <div class="mt-2 font-mono text-amber-300 text-xs bg-slate-800 p-2 rounded">
+          Rappel : 3 × 8,55 + 3 × 11,9 = 25,65 + 35,7 = 61,35 mm² de section totale de fils.
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center border-2 border-ink rounded-xl bg-white overflow-hidden">
+          <input type="number" step="any" id="dec-in-${ex.id}" placeholder="Section Si min..." class="px-3 py-2 font-mono font-bold text-sm w-40 focus:outline-none" />
+          <span class="px-3 py-2 bg-slate-100 border-l-2 border-ink font-mono font-bold text-xs">mm²</span>
+        </div>
+        <button onclick="window._decCnd_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink">Vérifier (Règle du 1/3)</button>
+      </div>
+      <div id="fb-${ex.id}" class="mt-3"></div>
+    `;
+    window[`_decCnd_${ex.id}`] = () => {
+      const val = parseFloat(document.getElementById(`dec-in-${ex.id}`).value.replace(',', '.'));
+      const fb = document.getElementById(`fb-${ex.id}`);
+      if (Math.abs(val - 184.05) <= 2) {
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Exact ! Si ≥ 3 × 61,35 = 184,05 mm² (ce qui correspond à une gaine ICTA Ø 20 ou 25 mm selon norme).</div>`;
+        const b = document.getElementById(`badge-${ex.id}`);
+        if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+        completeExercise(ex.id, 50);
+      } else {
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm">❌ Multiplie la section totale des fils (61,35 mm²) par 3 : <strong>184,05 mm²</strong>.</div>`;
+        logMistake(ex.id, chTitle, ex.title, 'Règle du tiers : Si ≥ 3 × Stotale = 184,05 mm².');
+      }
+    };
+  } else {
+    // Lamp socket identifier
+    const sockets = [
+      { code: 'E27', desc: 'Culot à vis Edison de 27 mm (éclairage standard domestique)', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto stroke-ink fill-none" stroke-width="3"><path d="M 30 20 Q 50 5 70 20 L 65 55 L 35 55 Z" fill="#FEF3C7"/><rect x="37" y="55" width="26" height="26" fill="#CBD5E1"/><line x1="37" y1="62" x2="63" y2="65"/><line x1="37" y1="70" x2="63" y2="73"/><polygon points="43,81 57,81 52,88 48,88" fill="#0F172A"/></svg>` },
+      { code: 'GU10', desc: 'Culot à 2 broches courtes à ergots (entraxe 10 mm, spots 230 V)', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto stroke-ink fill-none" stroke-width="3"><polygon points="22,25 78,25 64,62 36,62" fill="#E2E8F0"/><rect x="41" y="62" width="5" height="16" fill="#0F172A"/><rect x="54" y="62" width="5" height="16" fill="#0F172A"/><circle cx="43.5" cy="78" r="3.5" fill="#0F172A"/><circle cx="56.5" cy="78" r="3.5" fill="#0F172A"/></svg>` },
+      { code: 'G13', desc: 'Culot bi-broches (entraxe 13 mm) aux extrémités d\'un tube fluorescent', svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto stroke-ink fill-none" stroke-width="3"><rect x="28" y="25" width="44" height="40" rx="4" fill="#F8FAFC"/><line x1="42" y1="65" x2="42" y2="85" stroke-width="4"/><line x1="58" y1="65" x2="58" y2="85" stroke-width="4"/></svg>` }
+    ];
+    let step = 0;
+    function drawS() {
+      const cur = sockets[step];
+      container.innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-600 mb-3">${ex.prompt} (${step+1}/${sockets.length})</p>
+        <div class="p-4 rounded-xl bg-paper border-2 border-ink text-center mb-4">
+          ${cur.svg}
+          <p class="text-xs font-bold text-slate-700 mt-2">${cur.desc}</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          ${['E27', 'GU10', 'G13', 'B22', 'E14', 'BA9s'].slice(0, 3).map(opt => `
+            <button onclick="window._socPick_${ex.id}('${opt}')" class="py-2.5 rounded-xl font-mono font-extrabold text-sm border-2 border-ink bg-white hover:bg-safety transition">${opt}</button>
+          `).join('')}
+        </div>
+        <div id="fb-${ex.id}" class="mt-3"></div>
+      `;
+    }
+    window[`_socPick_${ex.id}`] = (opt) => {
+      if (opt === sockets[step].code) {
+        AudioEngine.beepContinuity();
+        if (step < sockets.length - 1) { step++; drawS(); }
+        else {
+          document.getElementById(`fb-${ex.id}`).innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Tous les culots normalisés sont identifiés !</div>`;
+          const b = document.getElementById(`badge-${ex.id}`);
+          if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+          completeExercise(ex.id, 50);
+        }
+      } else {
+        AudioEngine.error();
+        notify(`Non, ce n'est pas ${opt} ! Relis l'indice dimensionnel.`, 'ko');
+      }
+    };
+    drawS();
+  }
+}
+
+/* --- 10: CALCULATION ENGINE --- */
+function renderCalcWidget(container, ex, chTitle) {
+  container.innerHTML = `
+    <div class="p-4 rounded-xl bg-ink text-white mb-4">
+      <p class="text-sm sm:text-base font-medium leading-relaxed">${ex.prompt}</p>
+      <div class="mt-2 inline-block text-xs font-mono text-amber-300 bg-slate-800 px-2.5 py-1 rounded">Astuce : ${ex.hint}</div>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex items-center border-2 border-ink rounded-xl bg-white overflow-hidden">
+        <input type="number" step="any" id="clc-${ex.id}" placeholder="Résultat..." class="px-3.5 py-2 font-mono font-bold text-base w-36 focus:outline-none" />
+        <span class="px-3 py-2 bg-slate-100 border-l-2 border-ink font-mono font-bold text-sm">${ex.unit}</span>
+      </div>
+      <button onclick="window._clcV_${ex.id}()" class="px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink hover:bg-slate-800">Valider</button>
+    </div>
+    <div id="fb-${ex.id}" class="mt-3"></div>
+  `;
+  window[`_clcV_${ex.id}`] = () => {
+    const v = parseFloat(document.getElementById(`clc-${ex.id}`).value.replace(',', '.'));
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (isNaN(v)) { fb.innerHTML = `<p class="text-xs font-bold text-amber-800">⚠️ Saisis une valeur numérique.</p>`; return; }
+    if (Math.abs(v - ex.answer) <= (ex.tol || 0.01)) {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Exact ! ${ex.explanation}</div>`;
+      const b = document.getElementById(`badge-${ex.id}`);
+      if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+      completeExercise(ex.id, 50);
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm">❌ Attendu : <strong>${ex.answer} ${ex.unit}</strong>. ${ex.explanation}</div>`;
+      logMistake(ex.id, chTitle, ex.title, `${ex.prompt} → ${ex.answer} ${ex.unit}`);
+    }
+  };
+}
+
+/* --- 11: DIAGNOSTIC DE PANNE EXPRESS --- */
+function renderDiagnosticWidget(container, ex, chTitle) {
+  let idx = 0;
+  function draw() {
+    const c = ex.cases[idx];
+    container.innerHTML = `
+      <div class="p-4 rounded-xl bg-slate-900 text-white mb-4">
+        <div class="text-xs font-mono text-safety uppercase font-bold mb-1">Cas de Dépannage ${idx+1} / ${ex.cases.length}</div>
+        <p class="text-sm font-bold mb-2">📌 Constat : ${c.symptom}</p>
+        <p class="text-xs font-mono text-emerald-300 bg-slate-800 p-2.5 rounded-lg">📟 Relevé Multimètre : ${c.measurements}</p>
+      </div>
+      <div class="space-y-2 mb-3">
+        ${c.options.map((opt, oIdx) => `
+          <button onclick="window._dgPick_${ex.id}(${oIdx})" class="w-full p-3 rounded-xl border-2 border-ink bg-white hover:bg-amber-50 text-left text-xs sm:text-sm font-bold transition">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+      <div id="fb-${ex.id}"></div>
+    `;
+  }
+  window[`_dgPick_${ex.id}`] = (oIdx) => {
+    const c = ex.cases[idx];
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (oIdx === c.ans) {
+      AudioEngine.beepContinuity();
+      if (idx < ex.cases.length - 1) {
+        notify('Diagnostic exact ! Passage au cas suivant...', 'ok');
+        idx++; draw();
+      } else {
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-xs sm:text-sm font-bold">✅ Tous les diagnostics EP3 sont validés ! ${c.exp}</div>`;
+        const b = document.getElementById(`badge-${ex.id}`);
+        if (b) b.innerHTML = `<span class="stamp-conforme text-xs">CONFORME • VALIDÉ</span>`;
+        completeExercise(ex.id, 60);
+      }
+    } else {
+      fb.innerHTML = `<div class="p-3 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs sm:text-sm">❌ Diagnostic erroné. ${c.exp}</div>`;
+      logMistake(ex.id, chTitle, ex.title, `${c.symptom} → ${c.exp}`);
+    }
+  };
+  draw();
+}
+
+/* ============================================================================
+   13. TAB 3 : ATELIER PRATIQUE (3 SIMULATEURS COMPLETS)
+============================================================================ */
+let atelierTab = 'wiring';
+
+function renderAtelierView(container) {
+  container.innerHTML = `
+    <div class="mb-5">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">🛠️ Atelier Pratique — Bancs d'Essais & Mesures</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">Entraîne-toi sur les manipulations d'atelier des épreuves EP1 (Câblage) et EP2 (Mise en service & VAT).</p>
+    </div>
+
+    <div class="flex flex-wrap gap-2.5 mb-6">
+      <button onclick="setAtelierTab('wiring')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border-2 transition ${atelierTab === 'wiring' ? 'bg-ink text-safety border-ink shadow-[3px_3px_0px_#D97706]' : 'bg-white border-slate-300 hover:border-ink'}">
+        🔌 1. Banc de Câblage Réel (4 Montages)
+      </button>
+      <button onclick="setAtelierTab('multimeter')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border-2 transition ${atelierTab === 'multimeter' ? 'bg-ink text-safety border-ink shadow-[3px_3px_0px_#D97706]' : 'bg-white border-slate-300 hover:border-ink'}">
+        📟 2. Multimètre & Protocole VAT
+      </button>
+      <button onclick="setAtelierTab('resistor')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border-2 transition ${atelierTab === 'resistor' ? 'bg-ink text-safety border-ink shadow-[3px_3px_0px_#D97706]' : 'bg-white border-slate-300 hover:border-ink'}">
+        🎨 3. Décodeur Résistance 4 Anneaux
+      </button>
+    </div>
+
+    <div id="atelier-box" class="workbook-card p-5 sm:p-6"></div>
+  `;
+
+  const box = document.getElementById('atelier-box');
+  if (atelierTab === 'wiring') renderWiringSimulator(box);
+  else if (atelierTab === 'multimeter') renderMultimeterSimulator(box);
+  else renderResistorSimulator(box);
+}
+
+function setAtelierTab(t) { AudioEngine.click(); atelierTab = t; renderAtelierView(document.getElementById('main-content')); }
+
+/* --- SIMULATOR 1: WIRING BENCH (SA, VV, TELERUPTEUR, CONTACTEUR J/N) --- */
+let wPreset = 'sa';
+let wLinks = [];
+let wSel = null;
+let wBreaker = false;
+let wSw1 = false;
+let wSw2 = false;
+let wRelayLatched = false;
+let wHcActive = false;
+
+function renderWiringSimulator(container) {
+  const presets = {
+    sa: {
+      name: 'Simple Allumage',
+      desc: 'Relie Disj L → Inter S1(L), Inter S1(1) → Lampe(Ph), et Disj N → Lampe(N).',
+      terms: [
+        { id: 'QL', lbl: 'Disj L', x: 85, y: 95, c: '#DC2626' },
+        { id: 'QN', lbl: 'Disj N', x: 55, y: 95, c: '#2563EB' },
+        { id: 'S1L', lbl: 'S1 (L)', x: 185, y: 175, c: '#DC2626' },
+        { id: 'S11', lbl: 'S1 (1)', x: 225, y: 175, c: '#D97706' },
+        { id: 'LP', lbl: 'Lampe Ph', x: 365, y: 95, c: '#D97706' },
+        { id: 'LN', lbl: 'Lampe N', x: 395, y: 95, c: '#2563EB' }
+      ],
+      eval() {
+        const has = (a, b) => wLinks.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+        if (has('QL', 'QN') || (has('QL', 'S1L') && has('S11', 'QN') && wSw1)) return { short: true, lit: false, msg: '💥 COURT-CIRCUIT PHASE-NEUTRE ! Le disjoncteur 10 A a déclenché.' };
+        const ok = has('QL', 'S1L') && has('S11', 'LP') && has('QN', 'LN');
+        const lit = wBreaker && ok && wSw1;
+        return { short: false, ok, lit, msg: ok ? (lit ? '💡 Lampe ALLUMÉE ! Simple allumage conforme.' : '✅ Câblage conforme ! Enclenche le disjoncteur et actionne S1.') : '🔌 Clique sur deux bornes pour tirer un conducteur.' };
+      }
+    },
+    vv: {
+      name: 'Va-et-Vient (2 lieux)',
+      desc: 'Disj L → S1(L) | Navettes : S1(1)↔S2(1) et S1(2)↔S2(2) | S2(L) → Lampe(Ph) | Disj N → Lampe(N).',
+      terms: [
+        { id: 'QL', lbl: 'Disj L', x: 75, y: 88, c: '#DC2626' },
+        { id: 'QN', lbl: 'Disj N', x: 45, y: 88, c: '#2563EB' },
+        { id: 'S1L', lbl: 'S1 (L)', x: 130, y: 185, c: '#DC2626' },
+        { id: 'S11', lbl: 'S1 (1)', x: 165, y: 170, c: '#7C3AED' },
+        { id: 'S12', lbl: 'S1 (2)', x: 165, y: 200, c: '#7C3AED' },
+        { id: 'S21', lbl: 'S2 (1)', x: 265, y: 170, c: '#7C3AED' },
+        { id: 'S22', lbl: 'S2 (2)', x: 265, y: 200, c: '#7C3AED' },
+        { id: 'S2L', lbl: 'S2 (L)', x: 300, y: 185, c: '#D97706' },
+        { id: 'LP', lbl: 'Lampe Ph', x: 375, y: 88, c: '#D97706' },
+        { id: 'LN', lbl: 'Lampe N', x: 405, y: 88, c: '#2563EB' }
+      ],
+      eval() {
+        const has = (a, b) => wLinks.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+        if (has('QL', 'QN')) return { short: true, lit: false, msg: '💥 COURT-CIRCUIT direct Phase-Neutre !' };
+        const navStraight = has('S11', 'S21') && has('S12', 'S22');
+        const navCross = has('S11', 'S22') && has('S12', 'S21');
+        const ok = has('QL', 'S1L') && has('S2L', 'LP') && has('QN', 'LN') && (navStraight || navCross);
+        const closed = navStraight ? (wSw1 === wSw2) : (wSw1 !== wSw2);
+        const lit = wBreaker && ok && closed;
+        return { short: false, ok, lit, msg: ok ? (lit ? '💡 Lampe ALLUMÉE ! Teste S1 ou S2 pour éteindre à distance.' : '🌑 Lampe ÉTEINTE. Bascule S1 ou S2 !') : '🔌 Relie la phase, les 2 navettes, le retour lampe et le neutre.' };
+      }
+    },
+    tl: {
+      name: 'Télérupteur 3 fils',
+      desc: 'Disj L → TL(1) et BP(3) | BP(4) → TL(A1) | Disj N → TL(A2) et Lampe(N) | TL(2) → Lampe(Ph).',
+      terms: [
+        { id: 'QL', lbl: 'Disj L', x: 75, y: 88, c: '#DC2626' },
+        { id: 'QN', lbl: 'Disj N', x: 45, y: 88, c: '#2563EB' },
+        { id: 'TL1', lbl: 'TL (1)', x: 165, y: 88, c: '#DC2626' },
+        { id: 'TL2', lbl: 'TL (2)', x: 195, y: 88, c: '#D97706' },
+        { id: 'TLA1', lbl: 'Bob A1', x: 165, y: 145, c: '#7C3AED' },
+        { id: 'TLA2', lbl: 'Bob A2', x: 195, y: 145, c: '#2563EB' },
+        { id: 'BP3', lbl: 'BP (3)', x: 270, y: 190, c: '#DC2626' },
+        { id: 'BP4', lbl: 'BP (4)', x: 305, y: 190, c: '#7C3AED' },
+        { id: 'LP', lbl: 'Lampe Ph', x: 375, y: 88, c: '#D97706' },
+        { id: 'LN', lbl: 'Lampe N', x: 405, y: 88, c: '#2563EB' }
+      ],
+      eval() {
+        const has = (a, b) => wLinks.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+        if (has('QL', 'QN')) return { short: true, lit: false, msg: '💥 COURT-CIRCUIT Phase-Neutre !' };
+        const coilOk = has('QL', 'BP3') && has('BP4', 'TLA1') && has('QN', 'TLA2');
+        const powerOk = has('QL', 'TL1') && has('TL2', 'LP') && has('QN', 'LN');
+        const ok = coilOk && powerOk;
+        const lit = wBreaker && ok && wRelayLatched;
+        return { short: false, ok, lit, msg: ok ? (lit ? '💡 Télérupteur enclenché — Lampe ALLUMÉE !' : '✅ Télérupteur câblé ! Envoie une impulsion sur le Bouton-Poussoir.') : '🔌 Câble le circuit commande (BP → A1/A2) et puissance (1-2 → Lampe).' };
+      }
+    }
+  };
+
+  const cur = presets[wPreset];
+  const res = cur.eval();
+  if (res.short && wBreaker) { wBreaker = false; AudioEngine.breakerTrip(); }
+
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h3 class="text-lg font-extrabold text-ink">Banc de Câblage Réel (EP1)</h3>
+        <p class="text-xs text-slate-600">${cur.desc}</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        ${Object.entries(presets).map(([k, v]) => `
+          <button onclick="setWPreset('${k}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border-2 ${wPreset === k ? 'bg-safety border-ink text-ink' : 'bg-white border-slate-300'}">${v.name}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="bg-slate-900 p-3 rounded-2xl border-2 border-ink mb-4">
+      <svg viewBox="0 0 460 240" class="w-full max-w-3xl mx-auto select-none">
+        <rect x="30" y="25" width="75" height="80" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+        <text x="67" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#F8FAFC">DISJ 10A</text>
+        <rect x="48" y="53" width="38" height="20" rx="4" fill="${wBreaker ? '#16A34A' : '#DC2626'}" class="cursor-pointer" onclick="toggleWBreaker()"/>
+        <text x="67" y="67" text-anchor="middle" font-size="9" font-weight="bold" fill="#FFFFFF" class="pointer-events-none">${wBreaker ? 'ON (I)' : 'OFF (0)'}</text>
+
+        ${wPreset === 'tl' ? `
+          <rect x="145" y="60" width="70" height="105" rx="6" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
+          <text x="180" y="118" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#FDE68A">TÉLÉRUPTEUR</text>
+          <rect x="255" y="160" width="65" height="55" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+          <text x="287" y="177" text-anchor="middle" font-size="9" font-weight="bold" fill="#F8FAFC">BP IMPULSION</text>
+        ` : ''}
+
+        <circle cx="385" cy="52" r="24" fill="${res.lit ? '#FACC15' : '#334155'}" stroke="#F8FAFC" stroke-width="2"/>
+        <line x1="373" y1="40" x2="397" y2="64" stroke="#0F172A" stroke-width="2.5"/>
+        <line x1="397" y1="40" x2="373" y2="64" stroke="#0F172A" stroke-width="2.5"/>
+        <text x="385" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#F8FAFC">LAMPE</text>
+
+        ${wLinks.map(([a, b], i) => {
+          const tA = cur.terms.find(t => t.id === a), tB = cur.terms.find(t => t.id === b);
+          if (!tA || !tB) return '';
+          const mx = (tA.x + tB.x) / 2, my = Math.max(tA.y, tB.y) + 26;
+          return `<path d="M ${tA.x} ${tA.y} Q ${mx} ${my} ${tB.x} ${tB.y}" fill="none" stroke="${tA.c}" stroke-width="3.5" stroke-linecap="round" class="cursor-pointer hover:opacity-70" onclick="delWWire(${i})"/>`;
+        }).join('')}
+
+        ${cur.terms.map(t => `
+          <g class="cursor-pointer" onclick="tapWTerm('${t.id}')">
+            <circle cx="${t.x}" cy="${t.y}" r="${wSel === t.id ? 10 : 7.5}" fill="${t.c}" stroke="${wSel === t.id ? '#FACC15' : '#FFFFFF'}" stroke-width="${wSel === t.id ? 3 : 2}"/>
+            <text x="${t.x}" y="${t.y - 11}" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#CBD5E1">${t.lbl}</text>
+          </g>
+        `).join('')}
+      </svg>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-3">
+      <button onclick="toggleWBreaker()" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-ink ${wBreaker ? 'bg-emerald-600 text-white' : 'bg-phase text-white'}">
+        ⚡ Disjoncteur : ${wBreaker ? 'ENCLENCHÉ (I)' : 'COUPÉ (0)'}
+      </button>
+      ${wPreset === 'tl'
+        ? `<button onclick="pulseTL()" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-ink bg-safety hover:bg-amber-400">🔘 Impulsion Bouton-Poussoir</button>`
+        : `<button onclick="toggleWSw(1)" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-ink bg-amber-100 hover:bg-amber-200">🔘 Basculer S1</button>`}
+      ${wPreset === 'vv' ? `<button onclick="toggleWSw(2)" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-ink bg-amber-100 hover:bg-amber-200">🔘 Basculer S2</button>` : ''}
+      <button onclick="resetWWires()" class="px-3.5 py-2 rounded-xl font-bold text-xs border-2 border-slate-300 bg-white">🗑️ Décâbler</button>
+    </div>
+
+    <div class="p-3.5 rounded-xl border-2 ${res.short ? 'bg-red-50 border-red-500 text-red-900' : res.ok ? 'bg-emerald-50 border-emerald-500 text-emerald-900' : 'bg-slate-50 border-slate-300 text-slate-800'} text-xs sm:text-sm font-bold">
+      ${res.msg}
+    </div>
+  `;
+}
+
+function setWPreset(p) { AudioEngine.click(); wPreset = p; wLinks = []; wSel = null; wBreaker = false; wSw1 = false; wSw2 = false; wRelayLatched = false; renderWiringSimulator(document.getElementById('atelier-box')); }
+function tapWTerm(id) {
+  AudioEngine.click();
+  if (!wSel) wSel = id;
+  else if (wSel === id) wSel = null;
+  else {
+    if (!wLinks.some(([a, b]) => (a === wSel && b === id) || (a === id && b === wSel))) { wLinks.push([wSel, id]); AudioEngine.beepContinuity(); }
+    wSel = null;
+  }
+  renderWiringSimulator(document.getElementById('atelier-box'));
+}
+function delWWire(i) { AudioEngine.click(); wLinks.splice(i, 1); renderWiringSimulator(document.getElementById('atelier-box')); }
+function resetWWires() { AudioEngine.click(); wLinks = []; wSel = null; wBreaker = false; renderWiringSimulator(document.getElementById('atelier-box')); }
+function toggleWBreaker() { AudioEngine.click(); wBreaker = !wBreaker; renderWiringSimulator(document.getElementById('atelier-box')); }
+function toggleWSw(n) { AudioEngine.click(); if (n === 1) wSw1 = !wSw1; else wSw2 = !wSw2; renderWiringSimulator(document.getElementById('atelier-box')); }
+function pulseTL() {
+  if (!wBreaker) { notify('Enclenche d\'abord le disjoncteur 10 A !', 'info'); return; }
+  AudioEngine.beepContinuity();
+  wRelayLatched = !wRelayLatched;
+  renderWiringSimulator(document.getElementById('atelier-box'));
+}
+
+/* --- SIMULATOR 2: MULTIMETER & VAT --- */
+let mmMode = 'OFF';
+let mmJack = 'VOHM';
+let mmPt = 'none';
+
+function renderMultimeterSimulator(container) {
+  let lcd = '---', msg = 'Choisis un calibre sur le multimètre et applique les pointes de touche sur un élément.', danger = false;
+  if (mmMode === 'OFF') lcd = 'OFF';
+  else if (mmPt === 'none') lcd = (mmMode === 'OHM' || mmMode === 'CONT') ? 'OL' : '0.00';
+  else if (mmJack === '10A' && (mmPt === 'pc230' || mmPt === 'bat12')) {
+    lcd = 'FUSE !'; danger = true; AudioEngine.breakerTrip();
+    msg = '💥 DANGER ! Cordon rouge sur douille 10A branché en parallèle sur une source de tension = COURT-CIRCUIT !';
+  } else if ((mmMode === 'OHM' || mmMode === 'CONT') && (mmPt === 'pc230' || mmPt === 'bat12')) {
+    lcd = 'ERR !'; danger = true; AudioEngine.breakerTrip();
+    msg = '💥 INTERDIT ! Ne jamais utiliser l\'ohmmètre ou la continuité sur un circuit SOUS TENSION !';
+  } else if (mmPt === 'pc230') {
+    if (mmMode === 'VAC') { lcd = '230.4 V~'; msg = '✅ Tension alternative efficace nominale entre Phase et Neutre (230,4 V).'; AudioEngine.success(); }
+    else if (mmMode === 'VDC') { lcd = '000.0 V='; msg = '💡 En continu (V=) sur une prise alternative, la valeur moyenne affichée est nulle.'; }
+  } else if (mmPt === 'vat_off') {
+    if (mmMode === 'VAC') { lcd = '000.0 V~'; msg = '✅ VAT validée : 0 V (pense à re-tester ton appareil sur la prise 230 V après la mesure !).'; AudioEngine.success(); }
+    else { lcd = '0.00'; msg = 'Sélectionne le calibre V~ pour réaliser une Vérification d\'Absence de Tension.'; }
+  } else if (mmPt === 'pe_wire') {
+    if (mmMode === 'CONT') { lcd = '0.22 Ω ♪'; msg = '✅ BIIIIP ! Continuité du conducteur Vert/Jaune conforme (< 2 Ω).'; AudioEngine.beepContinuity(); }
+    else if (mmMode === 'OHM') { lcd = '0.22 Ω'; msg = '✅ Résistance du conducteur de terre très faible (0,22 Ω).'; }
+    else { lcd = '0.00'; msg = 'Circuit hors tension : passe en Continuité (♪) ou Ohmmètre (Ω).'; }
+  } else if (mmPt === 'bat12') {
+    if (mmMode === 'VDC') { lcd = '12.60 V='; msg = '✅ Tension continue de la batterie 12 V mesurée en parallèle.'; AudioEngine.success(); }
+    else { lcd = '00.0 V~'; msg = '💡 Passe en mode Continu (V=) pour mesurer une batterie.'; }
+  }
+
+  container.innerHTML = `
+    <h3 class="text-lg font-extrabold text-ink mb-1">Simulateur Multimètre Numérique & Protocole VAT</h3>
+    <p class="text-xs text-slate-600 mb-5">Évite les courts-circuits de douille 10A et les mesures ohmmètre sous tension !</p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 bg-safety border-4 border-ink rounded-3xl p-5 shadow-[6px_6px_0px_#0F172A]">
+        <div class="bg-slate-800 border-4 border-slate-700 rounded-xl p-4 mb-4 text-right font-mono">
+          <div class="text-[10px] text-emerald-400 uppercase tracking-widest mb-1">TRUE RMS • CAT III 600V</div>
+          <div class="text-3xl font-extrabold ${danger ? 'text-red-400' : 'text-emerald-300'}">${lcd}</div>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs font-extrabold uppercase text-ink mb-2">1. Sélecteur rotatif :</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${['OFF', 'VAC', 'VDC', 'OHM', 'CONT', 'ADC'].map(m => `
+              <button onclick="setMmM('${m}')" class="py-2 rounded-lg font-mono font-bold text-xs border-2 ${mmMode === m ? 'bg-ink text-safety border-ink' : 'bg-white border-ink/40'}">${m === 'VAC' ? 'V~ (AC)' : m === 'VDC' ? 'V= (DC)' : m === 'CONT' ? '♪ Cont.' : m === 'ADC' ? '10A' : m}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-extrabold uppercase text-ink mb-2">2. Douilles cordons :</div>
+          <div class="grid grid-cols-3 gap-2 bg-slate-900 p-3 rounded-xl text-white text-center font-mono text-xs">
+            <button onclick="setMmJ('VOHM')" class="p-2 rounded-lg border-2 ${mmJack === 'VOHM' ? 'border-red-500 bg-red-950/60' : 'border-slate-700'}"><div class="w-4 h-4 rounded-full bg-red-600 mx-auto mb-1 border border-white"></div>V / Ω / ♪</button>
+            <div class="p-2 rounded-lg border-2 border-slate-500 bg-slate-800"><div class="w-4 h-4 rounded-full bg-black mx-auto mb-1 border border-white"></div>COM</div>
+            <button onclick="setMmJ('10A')" class="p-2 rounded-lg border-2 ${mmJack === '10A' ? 'border-red-500 bg-red-950/60' : 'border-slate-700'}"><div class="w-4 h-4 rounded-full bg-red-600 mx-auto mb-1 border border-white"></div>10A MAX</button>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-2.5">
+        <div class="text-xs font-extrabold uppercase text-slate-500">3. Touche un point de mesure de l'atelier :</div>
+        ${[
+          { id: 'pc230', icon: '🔌', t: 'Prise murale 2P+T sous tension (230 V AC)', s: 'Réseau domestique Enedis' },
+          { id: 'vat_off', icon: '🔒', t: 'Aval d\'un disjoncteur consigné (VAT)', s: 'Contrôle d\'absence de tension avant travaux' },
+          { id: 'pe_wire', icon: '🟢', t: 'Conducteur de terre Vert/Jaune (hors tension)', s: 'Test de continuité EP2 (< 2 Ω)' },
+          { id: 'bat12', icon: '🔋', t: 'Batterie BAES / Alarme 12 V continu', s: 'Source TBT DC' }
+        ].map(p => `
+          <button onclick="setMmP('${p.id}')" class="w-full p-3.5 rounded-xl border-2 text-left flex items-center justify-between transition ${mmPt === p.id ? 'bg-amber-50 border-ink shadow-[3px_3px_0px_#0F172A]' : 'bg-white border-slate-300 hover:border-ink'}">
+            <div class="flex items-center gap-3"><span class="text-2xl">${p.icon}</span><div><div class="font-extrabold text-xs sm:text-sm">${p.t}</div><div class="text-xs text-slate-500">${p.s}</div></div></div>
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-slate-100">Mesurer</span>
+          </button>
+        `).join('')}
+        <div class="p-3.5 rounded-xl border-2 ${danger ? 'bg-red-50 border-red-500 text-red-900' : 'bg-blue-50 border-blue-400 text-blue-950'} text-xs sm:text-sm font-bold mt-3">${msg}</div>
+      </div>
+    </div>
+  `;
+}
+function setMmM(m) { AudioEngine.click(); mmMode = m; renderMultimeterSimulator(document.getElementById('atelier-box')); }
+function setMmJ(j) { AudioEngine.click(); mmJack = j; renderMultimeterSimulator(document.getElementById('atelier-box')); }
+function setMmP(p) { mmPt = p; renderMultimeterSimulator(document.getElementById('atelier-box')); }
+
+/* --- SIMULATOR 3: 4-BAND RESISTOR --- */
+let rBands = [4, 7, 2, 5];
+function renderResistorSimulator(container) {
+  const cols = [
+    { n: 'Noir', h: '#1E293B', v: 0 }, { n: 'Marron', h: '#78350F', v: 1 }, { n: 'Rouge', h: '#DC2626', v: 2 },
+    { n: 'Orange', h: '#EA580C', v: 3 }, { n: 'Jaune', h: '#EAB308', v: 4 }, { n: 'Vert', h: '#16A34A', v: 5 },
+    { n: 'Bleu', h: '#2563EB', v: 6 }, { n: 'Violet', h: '#7C3AED', v: 7 }, { n: 'Gris', h: '#64748B', v: 8 }, { n: 'Blanc', h: '#F8FAFC', v: 9 }
+  ];
+  const tols = [{ n: 'Or (±5 %)', h: '#F59E0B', v: 5 }, { n: 'Argent (±10 %)', h: '#CBD5E1', v: 10 }];
+  const ohms = (rBands[0] * 10 + rBands[1]) * Math.pow(10, rBands[2]);
+  const fmt = ohms >= 1e6 ? `${(ohms/1e6).toFixed(2).replace(/\.00$/,'')} MΩ` : ohms >= 1e3 ? `${(ohms/1e3).toFixed(2).replace(/\.00$/,'')} kΩ` : `${ohms} Ω`;
+
+  container.innerHTML = `
+    <h3 class="text-lg font-extrabold text-ink mb-1">Décodeur de Résistance 4 Anneaux</h3>
+    <p class="text-xs text-slate-600 mb-4">Phrase mnémotechnique : <em>« Ne Mangez Rien Ou Jeûnez Voilà Bien Votre Grande Bêtise »</em> (0 à 9).</p>
+    <div class="bg-slate-900 rounded-2xl p-5 mb-5 flex flex-col items-center">
+      <svg viewBox="0 0 360 95" class="w-full max-w-md">
+        <line x1="10" y1="47" x2="350" y2="47" stroke="#94A3B8" stroke-width="6"/>
+        <rect x="80" y="20" width="200" height="54" rx="18" fill="#FDE68A" stroke="#0F172A" stroke-width="2.5"/>
+        <rect x="110" y="20" width="16" height="54" fill="${cols[rBands[0]].h}"/>
+        <rect x="145" y="20" width="16" height="54" fill="${cols[rBands[1]].h}"/>
+        <rect x="180" y="20" width="16" height="54" fill="${cols[rBands[2]].h}"/>
+        <rect x="235" y="20" width="16" height="54" fill="${(tols.find(t=>t.v===rBands[3])||tols[0]).h}"/>
+      </svg>
+      <div class="text-2xl sm:text-3xl font-extrabold font-mono text-safety mt-1">${fmt} <span class="text-base text-slate-300">±${rBands[3]} %</span></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div><div class="text-xs font-extrabold uppercase text-slate-600 mb-2">1er Anneau</div><div class="grid grid-cols-2 gap-1.5">${cols.map(c=>`<button onclick="setRB(0,${c.v})" class="px-2 py-1 rounded text-xs font-bold border-2 flex items-center gap-1.5 ${rBands[0]===c.v?'border-ink ring-2 ring-safety':'border-slate-200'}"><span class="w-3 h-3 rounded-full border border-ink" style="background:${c.h}"></span>${c.v} ${c.n}</button>`).join('')}</div></div>
+      <div><div class="text-xs font-extrabold uppercase text-slate-600 mb-2">2ème Anneau</div><div class="grid grid-cols-2 gap-1.5">${cols.map(c=>`<button onclick="setRB(1,${c.v})" class="px-2 py-1 rounded text-xs font-bold border-2 flex items-center gap-1.5 ${rBands[1]===c.v?'border-ink ring-2 ring-safety':'border-slate-200'}"><span class="w-3 h-3 rounded-full border border-ink" style="background:${c.h}"></span>${c.v} ${c.n}</button>`).join('')}</div></div>
+      <div><div class="text-xs font-extrabold uppercase text-slate-600 mb-2">Multiplicateur</div><div class="grid grid-cols-2 gap-1.5">${cols.slice(0,7).map(c=>`<button onclick="setRB(2,${c.v})" class="px-2 py-1 rounded text-xs font-bold border-2 flex items-center gap-1.5 ${rBands[2]===c.v?'border-ink ring-2 ring-safety':'border-slate-200'}"><span class="w-3 h-3 rounded-full border border-ink" style="background:${c.h}"></span>×10<sup>${c.v}</sup></button>`).join('')}</div></div>
+      <div><div class="text-xs font-extrabold uppercase text-slate-600 mb-2">Tolérance</div><div class="space-y-2">${tols.map(t=>`<button onclick="setRB(3,${t.v})" class="w-full px-3 py-2 rounded text-xs font-bold border-2 flex items-center gap-2 ${rBands[3]===t.v?'border-ink ring-2 ring-safety':'border-slate-200'}"><span class="w-3.5 h-3.5 rounded-full border border-ink" style="background:${t.h}"></span>${t.n}</button>`).join('')}</div></div>
+    </div>
+  `;
+}
+function setRB(i, v) { AudioEngine.click(); rBands[i] = v; renderResistorSimulator(document.getElementById('atelier-box')); }
+
+/* ============================================================================
+   14. TAB 4 : CARNET D'ERREURS
+============================================================================ */
+function renderErrorsView(container) {
+  if (!state.errorsLog.length) {
+    container.innerHTML = `
+      <div class="workbook-card p-8 text-center max-w-xl mx-auto my-8">
+        <div class="text-5xl mb-3">🏆</div>
+        <div class="stamp-conforme mb-3">ZÉRO ANOMALIE CONSTATÉE</div>
+        <h2 class="text-xl font-extrabold text-ink mt-2">Ton Carnet d'Erreurs est vierge !</h2>
+        <p class="text-sm text-slate-600 mt-2">Chaque erreur commise dans un exercice est enregistrée ici avec son rappel normatif pour t'aider à progresser sans lacune.</p>
+        <button onclick="switchTab('carnet')" class="mt-5 px-5 py-2.5 rounded-xl bg-ink text-safety font-bold text-sm border-2 border-ink">Continuer mes révisions</button>
+      </div>
+    `;
+    return;
+  }
+  container.innerHTML = `
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-2xl font-extrabold text-ink">🚨 Carnet d'Erreurs & Révision Active</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Retravaille chaque point bloquant pour valider l'exercice correspondant et effacer la non-conformité.</p>
+      </div>
+      <span class="stamp-nonconforme text-xs">${state.errorsLog.length} point(s) à corriger</span>
+    </div>
+    <div class="space-y-4">
+      ${state.errorsLog.map(err => {
+        const ch = CHAPTERS_DATA.find(c => c.exercises.some(e => e.id === err.id));
+        return `
+          <div class="workbook-card p-5 border-l-8 border-l-phase flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono text-slate-500 mb-1">${err.date} • <strong class="text-ink">${err.chapterTitle}</strong></div>
+              <h3 class="font-extrabold text-base text-ink">${err.exTitle}</h3>
+              <p class="text-xs sm:text-sm text-red-900 bg-red-50 border border-red-200 rounded-lg p-2.5 mt-2">${err.detail}</p>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              ${ch ? `<button onclick="openChapter('${ch.id}')" class="px-4 py-2 rounded-xl bg-ink text-safety font-bold text-xs border-2 border-ink">Réviser cette notion →</button>` : ''}
+              <button onclick="clearSingleError('${err.id}')" class="px-3 py-2 rounded-xl bg-white border-2 border-slate-300 font-bold text-xs" title="Marquer comme compris">✓</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function clearSingleError(id) {
+  AudioEngine.click();
+  state.errorsLog = state.errorsLog.filter(e => e.id !== id);
+  saveState();
+  renderErrorsView(document.getElementById('main-content'));
+}
+
+/* ============================================================================
+   15. TAB 5 : PLAN 18 MOIS & RÉFÉRENTIEL EXAMEN
+============================================================================ */
+function renderPlanView(container) {
+  const allT = ROADMAP_QUARTERS.flatMap(q => q.tasks);
+  const doneT = allT.filter(t => state.roadmap[t.id]).length;
+  const pct = Math.round((doneT / allT.length) * 100);
+
+  container.innerHTML = `
+    <!-- Exam Coefficients Banner -->
+    <div class="workbook-card p-5 sm:p-6 mb-6 bg-ink text-white">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-safety text-ink">RÉFÉRENTIEL OFFICIEL CAP ÉLECTRICIEN</span>
+          <h2 class="text-2xl font-extrabold mt-1">Plan d'Attaque sur 18 Mois & Épreuves d'Examen</h2>
+        </div>
+        <div class="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-center">
+          <div class="text-xs font-mono text-amber-300">Feuille de route</div>
+          <div class="text-2xl font-extrabold font-mono">${doneT}/${allT.length} (${pct}%)</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center">
+        ${[
+          { ep: 'EP1 Réalisation', coef: 'Coef. 7', dur: '9h (Écrit + Pratique)' },
+          { ep: 'EP2 Mise en service', coef: 'Coef. 4', dur: '2h Pratique' },
+          { ep: 'EP3 Maintenance', coef: 'Coef. 2', dur: '2h Pratique' },
+          { ep: 'Français / HG-EMC', coef: 'Coef. 3', dur: 'Écrit + Oral' },
+          { ep: 'Maths-Sciences', coef: 'Coef. 2', dur: '2h (1h + 1h)' },
+          { ep: 'PSE + SST', coef: 'Coef. 1', dur: '1h + Pratique SST' }
+        ].map(e => `
+          <div class="bg-slate-800/90 border border-slate-700 p-2.5 rounded-xl">
+            <div class="font-extrabold text-xs text-white">${e.ep}</div>
+            <div class="font-mono font-extrabold text-sm text-safety my-0.5">${e.coef}</div>
+            <div class="text-[10px] text-slate-400">${e.dur}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- 6 Quarters Checklist -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      ${ROADMAP_QUARTERS.map(q => `
+        <div class="workbook-card p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg bg-ink text-safety">${q.q}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">${q.coef}</span>
+          </div>
+          <h3 class="font-extrabold text-base sm:text-lg text-ink mb-3">${q.title}</h3>
+          <div class="space-y-2">
+            ${q.tasks.map(t => {
+              const chk = !!state.roadmap[t.id];
+              return `
+                <label class="flex items-start gap-3 p-2.5 rounded-xl border cursor-pointer transition ${chk ? 'bg-emerald-50 border-emerald-400' : 'bg-paper border-slate-200 hover:border-ink'}">
+                  <input type="checkbox" ${chk ? 'checked' : ''} onchange="togglePlanTask('${t.id}')" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+                  <span class="text-xs sm:text-sm ${chk ? 'line-through text-slate-500' : 'text-ink font-medium'}">${t.text}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function togglePlanTask(id) {
+  state.roadmap[id] = !state.roadmap[id];
+  if (state.roadmap[id]) addXP(25, 'Objectif trimestriel validé');
+  else { AudioEngine.click(); saveState(); }
+  renderPlanView(document.getElementById('main-content'));
+}
+
+/* ============================================================================
+   16. BACKUP & RESET (MODAL-BASED, NO NATIVE DIALOGS)
+============================================================================ */
+function exportBackup() {
+  const url = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ElecCahierPro_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  notify('Sauvegarde JSON exportée !', 'ok');
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      state = { ...state, ...data };
+      saveState();
+      renderView();
+      notify('Carnet restauré avec succès !', 'ok');
+    } catch (err) {
+      notify('Fichier JSON invalide.', 'ko');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function confirmResetAll() {
+  const m = document.getElementById('app-modal');
+  document.getElementById('modal-title').textContent = 'Réinitialiser tout le carnet ?';
+  document.getElementById('modal-text').textContent = 'Cette action effacera ton XP, tes chapitres validés et ton avancement sur 18 mois. Pense à exporter ta sauvegarde JSON avant !';
+  m.classList.remove('hidden'); m.classList.add('flex');
+  document.getElementById('modal-ok-btn').onclick = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state = { tab: 'dashboard', chapterId: null, xp: 0, streak: 0, sound: true, cultureIdx: 0, cultureRead: {}, completedEx: {}, errorsLog: [], roadmap: {}, cwSaved: {} };
+    closeAppModal();
+    saveState();
+    renderView();
+    notify('Carnet réinitialisé à zéro.', 'info');
+  };
+}
+
+function closeAppModal() {
+  const m = document.getElementById('app-modal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+
+/* ============================================================================
+   17. BOOTSTRAP ON WINDOW LOAD
+============================================================================ */
+window.onload = function () {
+  loadState();
+  refreshHUD();
+  renderView();
+};
+</script>
+</body>
+</html>
